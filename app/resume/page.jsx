@@ -22,13 +22,13 @@ import Link from "next/link";
 export default function ResumePage() {
     const personalInfo = {
         name: "K Md Mamunur Rashid",
-        title: "Senior Python Developer & AI Solutions Architect",
+        title: "Senior Python Developer & Agentic AI Developer",
         email: "contact@charlicoder.com",
-        phone: "+97431243367",
+        phone: "+97451235119",
         location: "Doha, Qatar",
         website: "charlicoder.com",
-        github: "github.com/charliecoder",
-        linkedin: "linkedin.com/in/charliecoder",
+        github: "github.com/charlicoder",
+        linkedin: "linkedin.com/in/charlicoder",
     };
 
     const summary =
