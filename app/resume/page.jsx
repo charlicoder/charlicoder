@@ -24,7 +24,7 @@ export default function ResumePage() {
         name: "K Md Mamunur Rashid",
         title: "Senior Python Developer & AI Solutions Architect",
         email: "contact@charlicoder.com",
-        phone: "+97451235119",
+        phone: "+97431243367",
         location: "Doha, Qatar",
         website: "charlicoder.com",
         github: "github.com/charliecoder",
