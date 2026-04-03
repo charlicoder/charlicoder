@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { PageHeader } from "@/components/page-header";
 import {
     Download,
     Mail,
@@ -451,19 +452,11 @@ export default function ResumePage() {
     ]
 
     return (
-        <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-background">
-            <div className="max-w-6xl mx-auto">
-                {/* Header with Download Button */}
-                <div className="flex justify-between items-center mb-8">
-                    <div>
-                        <h1 className="text-4xl font-bold text-foreground">
-                            Resume
-                        </h1>
-                        <p className="text-muted-foreground">
-                            Professional experience and qualifications
-                        </p>
-                    </div>
-                    <Button className="flex items-center gap-2">
+        <div className="min-h-screen bg-background px-4 py-12 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-6xl">
+                <div className="mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+                    <PageHeader align="left" className="mb-0 sm:max-w-2xl" title="Resume" subtitle="Professional experience and qualifications." />
+                    <Button className="flex w-fit items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-chart-2 text-primary-foreground shadow-[0_18px_50px_-18px_color-mix(in_oklch,var(--primary)_55%,transparent)] hover:brightness-110">
                         <Download className="h-4 w-4" />
                         <Link target="_blank" href={"/Resume_Of_K_Md_Mamunur_Rashid_2025_v3.pdf"}>
                             Download PDF
@@ -475,7 +468,7 @@ export default function ResumePage() {
                     {/* Left Column - Personal Info & Skills */}
                     <div className="space-y-6">
                         {/* Personal Information */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader className="text-center">
                                 <div className="w-32 h-32 mx-auto mb-4">
                                     <img
@@ -547,7 +540,7 @@ export default function ResumePage() {
                         </Card>
 
                         {/* Skills */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Code className="h-5 w-5 text-secondary" />
@@ -586,7 +579,7 @@ export default function ResumePage() {
                         </Card>
 
                         {/* Certifications */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Award className="h-5 w-5 text-secondary" />
@@ -617,7 +610,7 @@ export default function ResumePage() {
                     {/* Right Column - Experience & Education */}
                     <div className="lg:col-span-2 space-y-6">
                         {/* Professional Summary */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle>Professional Summary</CardTitle>
                             </CardHeader>
@@ -629,7 +622,7 @@ export default function ResumePage() {
                         </Card>
 
                         {/* Experience */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <Briefcase className="h-5 w-5 text-secondary" />
@@ -691,7 +684,7 @@ export default function ResumePage() {
                         </Card>
 
                         {/* Key Projects */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle>Key Projects</CardTitle>
                             </CardHeader>
@@ -729,7 +722,7 @@ export default function ResumePage() {
                         </Card>
 
                         {/* Education */}
-                        <Card>
+                        <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
                                     <GraduationCap className="h-5 w-5 text-secondary" />
@@ -770,14 +763,14 @@ export default function ResumePage() {
                 </div>
 
                 {/* Footer CTA */}
-                <Card className="mt-12 bg-muted">
+                <Card className="mt-12 border-border/60 bg-muted/50 backdrop-blur-md">
                     <CardContent className="p-8 text-center">
                         <h2 className="text-2xl font-bold text-foreground mb-4">
                             Interested in Working Together?
                         </h2>
                         <p className="text-muted-foreground mb-6 text-pretty">
-                            I'm always open to discussing new opportunities and
-                            challenging projects. Let's connect and see how I
+                            I&apos;m always open to discussing new opportunities and
+                            challenging projects. Let&apos;s connect and see how I
                             can help bring your ideas to life.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">

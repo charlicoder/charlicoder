@@ -1,10 +1,23 @@
 import "./globals.css"
 import Navigation from "@/components/navigation"
+import { SiteBackground } from "@/components/site-background"
+import { SiteFooter } from "@/components/site-footer"
+import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
-import { Geist } from "next/font/google"
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import { cn } from "@/lib/utils"
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+})
 
 export const metadata = {
   title: "Charlie Coder - Python Developer & AI Solutions Expert",
@@ -14,12 +27,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body className="font-sans">
-        <Suspense fallback={<div>Loading...</div>}>
-          <Navigation />
-          <main className="min-h-screen">{children}</main>
-        </Suspense>
+    <html lang="en" className={cn(sans.variable, mono.variable)} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <SiteBackground />
+          <Suspense fallback={<div className="h-16 w-full animate-pulse bg-muted/30" />}>
+            <Navigation />
+          </Suspense>
+          <main className="relative z-10 flex-1">{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   )

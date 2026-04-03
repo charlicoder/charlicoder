@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail } from "lucide-react";
+import { PageHeader } from "@/components/page-header";
+import { Mail, MessageCircle } from "lucide-react";
 
 function Github({ className }) {
     return (
@@ -17,81 +18,60 @@ function Linkedin({ className }) {
     )
 }
 
-// Calendly Inline Widget Component
-const CalendlyEmbed = () => {
-  // IMPORTANT: Replace this URL with your actual Calendly link
-  // associated with your charlicoder@gmail.com account.
-  const calendlyUrl = "https://calendly.com/charlicoder"; // <-- UPDATE THIS
-
-  return (
-    <div className="min-h-[700px] overflow-hidden">
-      <iframe
-        src={calendlyUrl}
-        width="100%"
-        height="100%"
-        frameBorder="0"
-        style={{ border: 0, minHeight: '700px' }}
-        allowFullScreen
-      ></iframe>
-    </div>
-  );
-};
-
-
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-16">
-      {/* 
-        This is where your other page sections would go (e.g., Hero, About Me, etc.).
-        The existing design of those sections remains the same.
-      */}
+    <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
+        <PageHeader
+          title="Get In Touch"
+          subtitle="Reach out for collaborations, consulting, or questions. I typically respond within one business day."
+        />
 
-      {/* --- Start of New Contact & Scheduling Section --- */}
-      <section className="mb-20">
-        <div className="max-w-4xl mx-auto">
-          {/* Centered Contact Information Card */}
-          <Card className="mb-12 border-2">
-            <CardHeader>
-              <CardTitle className="text-3xl text-center font-bold tracking-tight">
-                Get In Touch
-              </CardTitle>
+        <section>
+          <Card className="overflow-hidden border-border/60 bg-card/55 shadow-[0_24px_80px_-48px_color-mix(in_oklch,var(--primary)_40%,transparent)] backdrop-blur-md">
+            <div className="h-1 w-full bg-gradient-to-r from-[var(--accent-start)] via-primary to-[var(--accent-end)]" />
+            <CardHeader className="text-center">
+              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-chart-2/15 ring-1 ring-border/60">
+                <MessageCircle className="size-6 text-primary" aria-hidden />
+              </div>
+              <CardTitle className="font-heading text-2xl tracking-tight">Contact channels</CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col md:flex-row justify-center items-center gap-8 text-center">
+            <CardContent className="flex flex-col items-center justify-center gap-8 pb-10 text-center md:flex-row md:gap-12">
               <a
                 href="mailto:charlicoder@gmail.com"
-                className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <Mail className="w-8 h-8" />
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted/60 ring-1 ring-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-[0_18px_40px_-28px_color-mix(in_oklch,var(--primary)_45%,transparent)]">
+                  <Mail className="size-7 text-primary" />
+                </span>
                 <span className="font-medium">charlicoder@gmail.com</span>
               </a>
               <a
-                href="https://www.linkedin.com/in/charlicoder" // Replace with your LinkedIn URL
+                href="https://www.linkedin.com/in/charlicoder"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <Linkedin className="w-8 h-8" />
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted/60 ring-1 ring-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-[0_18px_40px_-28px_color-mix(in_oklch,var(--primary)_45%,transparent)]">
+                  <Linkedin className="size-7 text-primary" />
+                </span>
                 <span className="font-medium">LinkedIn</span>
               </a>
               <a
-                href="https://github.com/charlicoder" // Replace with your GitHub URL
+                href="https://github.com/charlicoder"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <Github className="w-8 h-8" />
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted/60 ring-1 ring-border/60 transition-all group-hover:-translate-y-0.5 group-hover:shadow-[0_18px_40px_-28px_color-mix(in_oklch,var(--primary)_45%,transparent)]">
+                  <Github className="size-7 text-primary" />
+                </span>
                 <span className="font-medium">GitHub</span>
               </a>
-
             </CardContent>
           </Card>
-        </div>
-      </section>
-      {/* --- End of New Contact & Scheduling Section --- */}
-
-      {/* 
-        This is where other remaining sections of your page would continue.
-      */}
+        </section>
+      </div>
     </div>
   );
 }

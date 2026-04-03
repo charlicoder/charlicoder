@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
 import {
     Calendar,
     MapPin,
@@ -355,24 +356,16 @@ export default function AboutPage() {
     ];
 
     return (
-        <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">
-                        About Me
-                    </h1>
-                    <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-                        A passionate Python developer with over 14 years of
-                        experience building scalable solutions, leading teams,
-                        and driving innovation in web development, data
-                        engineering, and AI.
-                    </p>
-                </div>
+        <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+                <PageHeader
+                    title="About Me"
+                    subtitle="A passionate Python developer with over 14 years of experience building scalable solutions, leading teams, and driving innovation in web development, data engineering, and AI."
+                />
 
                 {/* Personal Story */}
                 <section className="mb-20">
-                    <Card className="max-w-4xl mx-auto">
+                    <Card className="mx-auto max-w-4xl border-border/60 bg-card/55 backdrop-blur-md transition-all hover:shadow-[0_24px_70px_-44px_color-mix(in_oklch,var(--primary)_35%,transparent)]">
                         <CardHeader>
                             <CardTitle className="text-2xl text-center">
                                 My Journey
@@ -391,9 +384,9 @@ export default function AboutPage() {
                                 Army.
                             </p>
                             <p className="text-muted-foreground leading-relaxed mb-6">
-                                Throughout my career, I've embraced the
+                                Throughout my career, I&apos;ve embraced the
                                 challenge of engineering complex, scalable
-                                solutions. I've designed and optimized
+                                solutions. I&apos;ve designed and optimized
                                 large-scale ETL pipelines on AWS, engineered
                                 high-performance vector search systems with
                                 FastAPI and Pinecone, and modernized legacy
@@ -430,7 +423,7 @@ export default function AboutPage() {
                         {timeline.map((item, index) => (
                             <Card
                                 key={index}
-                                className="max-w-4xl mx-auto hover:shadow-lg transition-shadow duration-300"
+                                className="mx-auto max-w-4xl border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                             >
                                 <CardContent className="p-8">
                                     <div className="flex flex-col md:flex-row md:items-start gap-6">
@@ -481,7 +474,7 @@ export default function AboutPage() {
                         {certifications.map((cert, index) => (
                             <Card
                                 key={index}
-                                className="hover:shadow-lg transition-all duration-300 group"
+                                className="group border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                             >
                                 <CardContent className="p-6">
                                     <div className="aspect-video bg-muted rounded-lg mb-4 overflow-hidden">
@@ -542,7 +535,7 @@ export default function AboutPage() {
                             return (
                                 <Card
                                     key={index}
-                                    className="text-center hover:shadow-lg transition-shadow duration-300"
+                                    className="border-border/60 bg-card/55 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                                 >
                                     <CardContent className="p-6">
                                         <Icon className="h-12 w-12 text-secondary mx-auto mb-4" />
@@ -568,7 +561,7 @@ export default function AboutPage() {
                         {expertise.map((area, index) => (
                             <Card
                                 key={index}
-                                className="hover:shadow-lg transition-shadow duration-300"
+                                className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                             >
                                 <CardHeader>
                                     <CardTitle className="text-lg text-secondary">
@@ -595,13 +588,13 @@ export default function AboutPage() {
 
                 {/* Personal Touch */}
                 <section>
-                    <Card className="max-w-4xl mx-auto bg-muted">
+                    <Card className="mx-auto max-w-4xl border-border/60 bg-muted/50 backdrop-blur-md">
                         <CardContent className="p-8 text-center">
                             <h2 className="text-2xl font-bold text-foreground mb-4">
                                 Beyond Code
                             </h2>
                             <p className="text-muted-foreground leading-relaxed">
-                                When I'm not coding, you'll find me exploring
+                                When I&apos;m not coding, you&apos;ll find me exploring
                                 the latest developments in AI and machine
                                 learning, contributing to open-source projects,
                                 or sharing knowledge through technical writing

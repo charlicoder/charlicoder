@@ -2,12 +2,12 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Code, Database, Bot, Brain, Mail } from "lucide-react"
+import { ArrowRight, Code, Database, Bot, Brain, Mail, Sparkles } from "lucide-react"
 
 function Github({ className }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
     </svg>
   )
 }
@@ -15,7 +15,7 @@ function Github({ className }) {
 function Linkedin({ className }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </svg>
   )
 }
@@ -42,7 +42,7 @@ export default function HomePage() {
     "Chatbots",
     "LangGraph",
     "CrewAI",
-    "AutoGen"
+    "AutoGen",
   ]
 
   const highlights = [
@@ -70,30 +70,45 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,color-mix(in_oklch,var(--primary)_18%,transparent),transparent_55%)]" />
+        <div className="mx-auto max-w-7xl">
           <div className="text-center">
-            <div className="mb-8">
-              <img
-                src="/mamun_bal_pic.jpg"
-                alt="Charlie Coder - Professional Developer"
-                className="w-48 h-48 rounded-full mx-auto mb-8 object-cover border-4 border-secondary"
-              />
+            <div className="mb-8 flex justify-center">
+              <div className="relative">
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-chart-2/50 via-primary/40 to-chart-1/50 opacity-80 blur-xl" />
+                <img
+                  src="/mamun_bal_pic.jpg"
+                  alt="Charlie Coder - Professional Developer"
+                  className="relative size-48 rounded-full border-4 border-border object-cover shadow-[0_0_0_1px_color-mix(in_oklch,var(--foreground)_10%,transparent)] ring-4 ring-primary/25"
+                />
+              </div>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 text-balance">
-              Hi, I'm <span className="text-secondary">Khondoker Md Mamunur Rashid</span>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/50 px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-md">
+              <Sparkles className="size-3.5 text-primary" />
+              Python · AI · Full-stack
+            </div>
+            <h1 className="font-heading text-balance bg-gradient-to-br from-foreground via-foreground to-primary bg-clip-text text-4xl font-bold tracking-tight text-transparent md:text-6xl">
+              Hi, I&apos;m{" "}
+              <span className="bg-gradient-to-r from-primary via-chart-2 to-chart-1 bg-clip-text text-transparent">
+                Khondoker Md Mamunur Rashid
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto text-pretty">
-              I have over 14 years of experience as a Python Developer, specializing in building scalable full-stack web applications, data pipelines, chatbots, and AI-driven solutions.
+            <p className="mx-auto mt-6 max-w-3xl text-pretty text-xl text-muted-foreground md:text-2xl">
+              I have over 14 years of experience as a Python Developer, specializing in building scalable full-stack web
+              applications, data pipelines, chatbots, and AI-driven solutions.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90">
+            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Button
+                asChild
+                size="lg"
+                className="rounded-2xl bg-gradient-to-r from-primary to-chart-2 px-8 text-primary-foreground shadow-[0_18px_50px_-18px_color-mix(in_oklch,var(--primary)_55%,transparent)] transition-all hover:brightness-110 hover:shadow-[0_22px_60px_-16px_color-mix(in_oklch,var(--chart-2)_45%,transparent)]"
+              >
                 <Link href="/services">
-                  View My Services <ArrowRight className="ml-2 h-5 w-5" />
+                  View My Services <ArrowRight className="ml-2 size-5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="rounded-2xl border-border/70 bg-card/40 backdrop-blur-md">
                 <Link href="/contact">Get In Touch</Link>
               </Button>
             </div>
@@ -101,13 +116,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-foreground">Technologies & Skills</h2>
-          <div className="flex flex-wrap justify-center gap-3">
+      <section className="border-y border-border/60 bg-muted/35 px-4 py-16 backdrop-blur-sm sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-10 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            Technologies &amp; Skills
+          </h2>
+          <div className="flex flex-wrap justify-center gap-2.5">
             {skills.map((skill) => (
-              <Badge key={skill} variant="secondary" className="text-sm py-2 px-4">
+              <Badge
+                key={skill}
+                variant="secondary"
+                className="rounded-full border border-border/50 bg-card/60 px-4 py-2 text-sm font-medium shadow-sm backdrop-blur-md transition-transform hover:-translate-y-0.5"
+              >
                 {skill}
               </Badge>
             ))}
@@ -115,21 +135,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Highlights Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-16 text-foreground">What I Do Best</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-14 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            What I Do Best
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {highlights.map((highlight, index) => {
               const Icon = highlight.icon
               return (
-                <Card key={index} className="text-center hover:shadow-lg transition-shadow duration-300">
+                <Card
+                  key={index}
+                  className="group border-border/60 bg-card/55 text-center shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_-40px_color-mix(in_oklch,var(--primary)_35%,transparent)]"
+                >
                   <CardContent className="p-6">
-                    <div className="mb-4">
-                      <Icon className="h-12 w-12 text-secondary mx-auto" />
+                    <div className="mb-4 flex justify-center">
+                      <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 via-chart-2/10 to-transparent ring-1 ring-border/60 transition-transform group-hover:scale-105">
+                        <Icon className="size-7 text-primary" />
+                      </span>
                     </div>
-                    <h3 className="text-xl font-semibold mb-3 text-foreground">{highlight.title}</h3>
-                    <p className="text-muted-foreground text-pretty">{highlight.description}</p>
+                    <h3 className="mb-3 font-heading text-xl font-semibold text-foreground">{highlight.title}</h3>
+                    <p className="text-pretty text-muted-foreground">{highlight.description}</p>
                   </CardContent>
                 </Card>
               )
@@ -138,56 +164,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6 text-balance">Ready to Build Something Amazing?</h2>
-          <p className="text-xl mb-8 opacity-90 text-pretty">
-            Let's discuss your project and see how I can help bring your ideas to life with cutting-edge technology.
+      <section className="relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-primary via-chart-1 to-chart-2 opacity-95" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_0%,white_0%,transparent_55%)] opacity-15" />
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-heading text-balance text-3xl font-bold text-primary-foreground md:text-4xl">
+            Ready to Build Something Amazing?
+          </h2>
+          <p className="mt-5 text-pretty text-xl text-primary-foreground/90">
+            Let&apos;s discuss your project and see how I can help bring your ideas to life with cutting-edge technology.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" variant="secondary">
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Button asChild size="lg" variant="secondary" className="rounded-2xl shadow-lg">
               <Link href="/contact">Start a Project</Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent"
+              className="rounded-2xl border-primary-foreground/35 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
             >
               <Link href="/resume">View Resume</Link>
             </Button>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-border">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-4 md:mb-0">
-              <p className="text-muted-foreground">© 2024 Charlie Coder. All rights reserved.</p>
-            </div>
-            <div className="flex space-x-6">
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Github className="h-6 w-6" />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
-                <Linkedin className="h-6 w-6" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-              <a
-                href="mailto:charlie@charlicoder.com"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <Mail className="h-6 w-6" />
-                <span className="sr-only">Email</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

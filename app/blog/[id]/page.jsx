@@ -84,7 +84,9 @@ export default function BlogPostPage({ params }) {
       <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Post Not Found</h1>
-          <p className="text-muted-foreground mb-8">The blog post you're looking for doesn't exist.</p>
+          <p className="text-muted-foreground mb-8">
+            The blog post you&apos;re looking for doesn&apos;t exist.
+          </p>
           <Button asChild>
             <Link href="/blog">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -161,18 +163,15 @@ export default function BlogPostPage({ params }) {
         </header>
 
         {/* Article Content */}
-        <article className="prose prose-lg max-w-none mb-12">
+        <article className="mb-12 max-w-none">
           <div
-            className="text-foreground leading-relaxed"
+            className="article-html text-foreground leading-relaxed"
             dangerouslySetInnerHTML={{ __html: post.content }}
-            style={{
-              lineHeight: "1.7",
-            }}
           />
         </article>
 
         {/* Author Bio */}
-        <Card className="mb-12">
+        <Card className="mb-12 border-border/60 bg-card/55 backdrop-blur-md">
           <CardContent className="p-8">
             <div className="flex items-start gap-6">
               <img
@@ -204,7 +203,7 @@ export default function BlogPostPage({ params }) {
         <section>
           <h2 className="text-2xl font-bold text-foreground mb-8">Related Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="hover:shadow-lg transition-shadow duration-300">
+            <Card className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]">
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold text-foreground mb-2 text-balance">
                   Creating Intelligent Chatbots with OpenAI and FastAPI
@@ -217,7 +216,7 @@ export default function BlogPostPage({ params }) {
                 </Button>
               </CardContent>
             </Card>
-            <Card className="hover:shadow-lg transition-shadow duration-300">
+            <Card className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]">
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold text-foreground mb-2 text-balance">
                   Optimizing Django Applications for High Performance

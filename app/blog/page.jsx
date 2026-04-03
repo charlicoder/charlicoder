@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { PageHeader } from "@/components/page-header"
 import { Calendar, Clock, ArrowRight, Search } from "lucide-react"
 
 export default function BlogPage() {
@@ -102,16 +103,12 @@ export default function BlogPage() {
   }
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">Technical Blog</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Insights, tutorials, and best practices from 14+ years of Python development, data engineering, and AI
-            implementation.
-          </p>
-        </div>
+    <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <PageHeader
+          title="Technical Blog"
+          subtitle="Insights, tutorials, and best practices from 14+ years of Python development, data engineering, and AI implementation."
+        />
 
         {/* Search and Filter */}
         <div className="mb-12">
@@ -141,7 +138,7 @@ export default function BlogPage() {
         {featuredPost && (
           <section className="mb-16">
             <h2 className="text-2xl font-bold text-foreground mb-8">Featured Article</h2>
-            <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+            <Card className="overflow-hidden border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]">
               <div className="md:flex">
                 <div className="md:w-1/2">
                   <img
@@ -186,7 +183,10 @@ export default function BlogPage() {
           <h2 className="text-2xl font-bold text-foreground mb-8">Latest Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {regularPosts.map((post) => (
-              <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+              <Card
+                key={post.id}
+                className="overflow-hidden border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+              >
                 <div className="aspect-video overflow-hidden">
                   <img src={post.image || "/placeholder.svg"} alt={post.title} className="w-full h-full object-cover" />
                 </div>
@@ -225,7 +225,7 @@ export default function BlogPage() {
 
         {/* Newsletter Signup */}
         <section className="mt-20">
-          <Card className="bg-muted max-w-4xl mx-auto">
+          <Card className="mx-auto max-w-4xl border-border/60 bg-muted/50 backdrop-blur-md">
             <CardContent className="p-8 text-center">
               <h2 className="text-2xl font-bold text-foreground mb-4">Stay Updated</h2>
               <p className="text-muted-foreground mb-6 text-pretty">

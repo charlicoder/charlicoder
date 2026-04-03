@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { PageHeader } from "@/components/page-header"
 import {
   Code,
   Database,
@@ -12,8 +13,6 @@ import {
   Users,
   CheckCircle,
   ArrowRight,
-  Clock,
-  DollarSign,
   Star,
 } from "lucide-react"
 
@@ -150,26 +149,24 @@ export default function ServicesPage() {
     {
       name: "Ron Dyck",
       company: "Savvie Inc.",
+      rating: 5,
       text: "Rashid was a great asset to our team. When thrown some very challenging problems, I found him to be very resourceful and hard working. I would highly recommend him.",
     },
     {
       name: "Iraj Islam",
       company: "CTO and Co-Founder of NewsCred.com",
-      text: "Mamun is an intelligent, hard working and driven software engineer. During his time at NewsCred he was both a Software Engineer and a SQA Engineer. He contributed to feature development of various products and also made sure quality was maintained. We are grateful for his time at NewsCred and wish him a bright future as a successful Software Engineer."
-    }
+      rating: 5,
+      text: "Mamun is an intelligent, hard working and driven software engineer. During his time at NewsCred he was both a Software Engineer and a SQA Engineer. He contributed to feature development of various products and also made sure quality was maintained. We are grateful for his time at NewsCred and wish him a bright future as a successful Software Engineer.",
+    },
   ]
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">My Services</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            Comprehensive Python development services to help you build scalable, efficient, and innovative solutions
-            for your business needs.
-          </p>
-        </div>
+    <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <PageHeader
+          title="My Services"
+          subtitle="Comprehensive Python development services to help you build scalable, efficient, and innovative solutions for your business needs."
+        />
 
         {/* Services Grid */}
         <section className="mb-20">
@@ -177,11 +174,14 @@ export default function ServicesPage() {
             {services.map((service, index) => {
               const Icon = service.icon
               return (
-                <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                <Card
+                  key={index}
+                  className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+                >
                   <CardHeader>
                     <div className="flex items-center gap-4 mb-4">
-                      <div className="p-3 bg-secondary/10 rounded-lg">
-                        <Icon className="h-8 w-8 text-secondary" />
+                      <div className="rounded-xl bg-gradient-to-br from-primary/15 via-chart-2/10 to-transparent p-3 ring-1 ring-border/60">
+                        <Icon className="size-8 text-primary" />
                       </div>
                       <div>
                         <CardTitle className="text-xl text-foreground">{service.title}</CardTitle>
@@ -199,7 +199,7 @@ export default function ServicesPage() {
                       <ul className="space-y-2">
                         {service.features.map((feature, idx) => (
                           <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <CheckCircle className="h-4 w-4 text-secondary flex-shrink-0" />
+                            <CheckCircle className="h-4 w-4 shrink-0 text-primary" />
                             {feature}
                           </li>
                         ))}
@@ -234,9 +234,12 @@ export default function ServicesPage() {
           <h2 className="text-3xl font-bold text-center mb-12 text-foreground">My Development Process</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((step, index) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow duration-300">
+              <Card
+                key={index}
+                className="border-border/60 bg-card/55 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+              >
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 bg-secondary text-secondary-foreground rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-2 text-lg font-bold text-primary-foreground shadow-lg">
                     {step.step}
                   </div>
                   <h3 className="text-lg font-semibold text-foreground mb-3">{step.title}</h3>
@@ -250,16 +253,21 @@ export default function ServicesPage() {
         {/* Testimonials */}
         <section className="mb-20">
           <h2 className="text-3xl font-bold text-center mb-12 text-foreground">Testimonials</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+              <Card
+                key={index}
+                className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+              >
                 <CardContent className="p-6">
                   <div className="flex items-center gap-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
+                      <Star key={i} className="size-4 fill-primary/25 text-primary" />
                     ))}
                   </div>
-                  <p className="text-muted-foreground mb-4 italic text-pretty">"{testimonial.text}"</p>
+                  <p className="mb-4 text-pretty italic text-muted-foreground">
+                    &ldquo;{testimonial.text}&rdquo;
+                  </p>
                   <div>
                     <p className="font-semibold text-foreground">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.company}</p>
@@ -272,12 +280,12 @@ export default function ServicesPage() {
 
         {/* CTA Section */}
         <section className="text-center">
-          <Card className="bg-primary text-primary-foreground max-w-4xl mx-auto">
+          <Card className="mx-auto max-w-4xl overflow-hidden border-border/40 bg-gradient-to-br from-primary via-chart-1 to-chart-2 text-primary-foreground shadow-[0_28px_80px_-40px_color-mix(in_oklch,var(--primary)_45%,transparent)]">
             <CardContent className="p-12">
               <Users className="h-16 w-16 mx-auto mb-6 opacity-90" />
               <h2 className="text-3xl font-bold mb-6 text-balance">Ready to Start Your Project?</h2>
               <p className="text-xl mb-8 opacity-90 text-pretty">
-                Let's discuss your requirements and see how I can help bring your ideas to life with cutting-edge Python
+                Let&apos;s discuss your requirements and see how I can help bring your ideas to life with cutting-edge Python
                 solutions.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

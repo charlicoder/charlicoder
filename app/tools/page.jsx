@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { PageHeader } from "@/components/page-header"
 import { Code, Hash, FileText, Database, Zap, Copy, CheckCircle, AlertCircle, Calculator, Globe } from "lucide-react"
 
 export default function ToolsPage() {
@@ -72,16 +73,12 @@ export default function ToolsPage() {
   const categories = [...new Set(tools.map((tool) => tool.category))]
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance">Free Developer Tools</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-            A collection of useful tools for developers, built with modern web technologies. All tools run locally in
-            your browser for privacy and speed.
-          </p>
-        </div>
+    <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <PageHeader
+          title="Free Developer Tools"
+          subtitle="Useful utilities for developers. Everything runs locally in your browser for privacy and speed."
+        />
 
         {/* Tools Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -103,14 +100,14 @@ export default function ToolsPage() {
                           return (
                             <Card
                               key={tool.id}
-                              className="cursor-pointer hover:shadow-md transition-shadow duration-200"
+                              className="cursor-pointer border-border/60 bg-card/55 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-36px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                               onClick={() => {
                                 document.getElementById(tool.id)?.scrollIntoView({ behavior: "smooth" })
                               }}
                             >
                               <CardContent className="p-4">
                                 <div className="flex items-center gap-3">
-                                  <Icon className="h-5 w-5 text-secondary" />
+                                  <Icon className="size-5 text-primary" />
                                   <div>
                                     <h4 className="font-medium text-foreground text-sm">{tool.title}</h4>
                                     <p className="text-xs text-muted-foreground">{tool.description}</p>
@@ -132,10 +129,10 @@ export default function ToolsPage() {
             {tools.map((tool) => {
               const Icon = tool.icon
               return (
-                <Card key={tool.id} id={tool.id} className="scroll-mt-24">
+                <Card key={tool.id} id={tool.id} className="scroll-mt-24 border-border/60 bg-card/55 backdrop-blur-md">
                   <CardHeader>
                     <div className="flex items-center gap-3">
-                      <Icon className="h-6 w-6 text-secondary" />
+                      <Icon className="size-6 text-primary" />
                       <div>
                         <CardTitle className="text-xl">{tool.title}</CardTitle>
                         <p className="text-muted-foreground text-sm">{tool.description}</p>
@@ -154,9 +151,9 @@ export default function ToolsPage() {
 
         {/* Footer CTA */}
         <section className="mt-20 text-center">
-          <Card className="bg-muted max-w-4xl mx-auto">
+          <Card className="mx-auto max-w-4xl border-border/60 bg-muted/50 backdrop-blur-md">
             <CardContent className="p-8">
-              <Calculator className="h-12 w-12 text-secondary mx-auto mb-4" />
+              <Calculator className="mx-auto mb-4 size-12 text-primary" />
               <h2 className="text-2xl font-bold text-foreground mb-4">Need a Custom Tool?</h2>
               <p className="text-muted-foreground mb-6 text-pretty">
                 If you need a specific developer tool or want to integrate these tools into your workflow, I can help
