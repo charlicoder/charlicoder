@@ -47,7 +47,7 @@ export default function ResumePage() {
     };
 
     const summary =
-        "Experienced Python developer with 14+ years of expertise in building scalable web applications, data pipelines, chatbots, and AI-driven solutions. Proven track record of leading development teams, optimizing system performance, and delivering enterprise-grade software solutions. Passionate about leveraging cutting-edge technologies to solve complex business problems.";
+        "Software engineer with 14+ years of experience building web applications, mobile products, cloud systems, and AI-driven solutions. Developed UshSpa in React Native and published it for Apple and Android, built ushwellness.com for spa service vouchers, and delivered internal React and Next.js tools for finance, customer service, and appointment booking. Experienced with AWS infrastructure and continuing to deepen my agentic AI knowledge with Claude, Codex, Muse, and Antigravity.";
 
     const experience = [
         {
@@ -388,6 +388,9 @@ export default function ResumePage() {
     ];
 
     const projects = [
+        { name: "UshSpa Mobile App", description: "Developed a spa services app in React Native for Apple and Android.", technologies: ["React Native", "iOS", "Android"], impact: "Published in the Apple App Store and Google Play Store." },
+        { name: "Ushwellness Voucher Website", description: "Developed ushwellness.com so customers can buy vouchers for spa services.", technologies: ["React", "Next.js"], impact: "Online purchase of spa service vouchers." },
+        { name: "Ushwellness Internal Applications", description: "Developed internal web applications for finance, customer service, and appointment booking.", technologies: ["React", "Next.js", "AWS EC2", "SQS", "RDS", "ElastiCache", "EventBridge", "S3", "Lambda", "Nginx", "Kong API Gateway"], impact: "Supports day-to-day business operations." },
         {
             name: "Agentic AI-Powered RAG Chatbot",
             description: "Designed and implemented a highly responsive RAG-based conversational system for LinkFusion using an agentic architecture to handle complex user queries and tasks seamlessly.",

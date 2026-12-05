@@ -95,8 +95,7 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-3xl text-pretty text-xl text-muted-foreground md:text-2xl">
-              I have over 14 years of experience as a Python Developer, specializing in building scalable full-stack web
-              applications, data pipelines, chatbots, and AI-driven solutions.
+              I have 14+ years of experience building web and mobile products, internal business applications, AI agents, and automations that make company work simpler.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
@@ -137,7 +136,7 @@ export default function HomePage() {
 
       <section className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-14 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="mb-14 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             What I Do Best
           </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -161,6 +160,33 @@ export default function HomePage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border/60 bg-muted/25 px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">A practical AI workflow blueprint</div>
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">From busywork to <span className="text-primary">business flow</span></h2>
+            <p className="mt-4 text-pretty text-muted-foreground">A useful agent connects the right information and tools, then leaves important decisions with the people who own the work.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["01", "A request arrives", "A customer question, booking change, or finance task enters the workflow."],
+              ["02", "The agent gathers context", "Relevant details are brought together from approved business systems."],
+              ["03", "A person reviews", "Sensitive choices stay visible and can require a human decision."],
+              ["04", "Work moves forward", "Connected tools are updated and the right people are notified."],
+            ].map(([number, title, description]) => (
+              <Card key={number} className="border-border/60 bg-card/70 shadow-sm">
+                <CardContent className="p-5">
+                  <div className="mb-5 flex items-center justify-between"><span className="font-mono text-xs text-muted-foreground">{number}</span><span className="size-2 rounded-full bg-chart-2" /></div>
+                  <h3 className="mb-2 font-heading text-lg font-semibold text-foreground">{title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-xs text-muted-foreground">Designed around real workflows, existing systems, and clear human oversight.</p>
         </div>
       </section>
 

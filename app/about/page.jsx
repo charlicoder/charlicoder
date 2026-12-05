@@ -8,12 +8,21 @@ import {
     Award,
     Users,
     Code2,
+    Database,
     Zap,
     ExternalLink,
 } from "lucide-react";
 
 export default function AboutPage() {
     const timeline = [
+        {
+            year: "Recent Project Work",
+            title: "Mobile, Web & Internal Business Applications",
+            company: "Ushwellness",
+            description:
+                "Developed UshSpa in React Native and published it for Android and Apple users; built ushwellness.com for spa service vouchers; and created internal React/Next.js applications for finance, customer service, and appointment booking. The platform uses AWS EC2, SQS, RDS, ElastiCache, EventBridge, S3, Lambda, Nginx, and Kong API Gateway.",
+            technologies: ["React Native", "React", "Next.js", "AWS", "Kong API Gateway"],
+        },
         {
             year: "July 2025 - Continue",
             title: "Senior Full Stack Developer",
@@ -219,6 +228,33 @@ export default function AboutPage() {
         },
     ];
 
+    const recentProjects = [
+        {
+            index: "01",
+            type: "MOBILE PRODUCT",
+            title: "UshSpa",
+            description: "A spa services app developed with React Native and published for both Apple and Android users.",
+            stack: ["React Native", "App Store", "Google Play"],
+            icon: Code2,
+        },
+        {
+            index: "02",
+            type: "VOUCHER COMMERCE",
+            title: "ushwellness.com",
+            description: "A customer-facing website for discovering and purchasing spa service vouchers.",
+            stack: ["React", "Next.js", "Web"],
+            icon: ExternalLink,
+        },
+        {
+            index: "03",
+            type: "BUSINESS OPERATIONS",
+            title: "Internal applications",
+            description: "Web tools for finance, customer service, and appointment booking, connected to the company’s cloud platform.",
+            stack: ["React", "Next.js", "AWS", "Nginx", "Kong API Gateway"],
+            icon: Database,
+        },
+    ];
+
     const expertise = [
         {
             category: "Backend Development",
@@ -288,6 +324,10 @@ export default function AboutPage() {
                 "LangGraph",
                 "CrewAI",
                 "Autogen",
+                "Claude",
+                "Codex",
+                "Muse",
+                "Antigravity",
             ],
         },
     ];
@@ -356,12 +396,48 @@ export default function AboutPage() {
     ];
 
     return (
-        <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
+        <div className="about-page min-h-screen px-4 py-12 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
                 <PageHeader
+                    className="about-page-header"
                     title="About Me"
-                    subtitle="A passionate Python developer with over 14 years of experience building scalable solutions, leading teams, and driving innovation in web development, data engineering, and AI."
+                    subtitle="Software engineer with 14+ years building web and mobile products, cloud platforms, and practical AI solutions. Based in Doha and available for company and project work."
                 />
+
+                <section className="about-recent mb-20">
+                    <div className="about-section-heading">
+                        <div>
+                            <p className="about-kicker">RECENT PRODUCT WORK · USHWELLNESS</p>
+                            <h2>Three connected experiences.<br /><span>One better customer journey.</span></h2>
+                        </div>
+                        <p>I developed products for customers and the teams supporting them, from mobile spa discovery to internal business workflows.</p>
+                    </div>
+                    <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+                        {recentProjects.map((project) => {
+                            const Icon = project.icon;
+                            return (
+                                <Card key={project.index} className="about-project-card border-border/60 bg-card/70 backdrop-blur-md">
+                                    <CardContent className="p-6">
+                                        <div className="mb-7 flex items-center justify-between">
+                                            <span className="font-mono text-xs text-muted-foreground">{project.index} / 03</span>
+                                            <span className="about-project-icon"><Icon className="h-5 w-5" /></span>
+                                        </div>
+                                        <p className="about-kicker">{project.type}</p>
+                                        <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">{project.title}</h3>
+                                        <p className="mt-3 min-h-14 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                                        <div className="mt-5 flex flex-wrap gap-2">
+                                            {project.stack.map((item) => <Badge key={item} variant="secondary" className="rounded-full px-3 py-1 text-[11px]">{item}</Badge>)}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            );
+                        })}
+                    </div>
+                    <div className="about-platform-note mt-5 rounded-2xl border border-border/60 bg-muted/35 px-5 py-4">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-primary">PLATFORM TOOLKIT</span>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">AWS EC2 · SQS · RDS · ElastiCache · EventBridge · S3 · Lambda · Nginx · Kong API Gateway</p>
+                    </div>
+                </section>
 
                 {/* Personal Story */}
                 <section className="mb-20">
@@ -372,43 +448,11 @@ export default function AboutPage() {
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="prose prose-lg max-w-none">
-                            <p className="text-muted-foreground leading-relaxed mb-6">
-                                My journey into technology began over a decade
-                                ago, starting with network engineering before I
-                                discovered my true passion in software
-                                development with Python and Django. This
-                                foundation quickly propelled me into building
-                                full-stack applications, where I honed my skills
-                                on everything from B2B procurement systems to
-                                mission-critical geospatial platforms for the US
-                                Army.
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed mb-6">
-                                Throughout my career, I&apos;ve embraced the
-                                challenge of engineering complex, scalable
-                                solutions. I&apos;ve designed and optimized
-                                large-scale ETL pipelines on AWS, engineered
-                                high-performance vector search systems with
-                                FastAPI and Pinecone, and modernized legacy
-                                systems to enhance performance and
-                                maintainability. My expertise is rooted in
-                                building resilient, cloud-native architectures
-                                using Docker, Kubernetes, and a wide array of
-                                AWS services to support both real-time and
-                                asynchronous workloads.
+                            <p className="text-muted-foreground leading-relaxed mb-4">
+                                I began in network engineering and moved into software development, where I have spent 14+ years building full-stack platforms, cloud services, and data systems for real business needs.
                             </p>
                             <p className="text-muted-foreground leading-relaxed">
-                                Today, my focus is at the intersection of
-                                full-stack development and artificial
-                                intelligence. I am passionate about building the
-                                next generation of intelligent applications,
-                                from developing AI-powered chatbots with
-                                LangChain and RAG-based systems to creating
-                                AI-driven marketing automation tools. I thrive
-                                on leveraging modern tech stacks like Next.js
-                                and FastAPI to build sophisticated solutions
-                                that solve real-world problems and deliver
-                                tangible business value.
+                                Recently, I developed UshSpa in React Native for Apple and Android, built ushwellness.com for spa vouchers, and delivered internal finance, customer service, and appointment tools. I’m now extending that experience into agentic AI and business automation, while continuing to explore Claude, Codex, Muse, and Antigravity.
                             </p>
                         </CardContent>
                     </Card>

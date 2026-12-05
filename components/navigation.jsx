@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Menu, X, Sparkles, User, Briefcase, BookOpen, Mail, FileText, Home } from "lucide-react"
+import { Menu, X, User, Briefcase, BookOpen, Mail, FileText, Home } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navigationItems = [
@@ -30,15 +30,15 @@ export default function Navigation() {
             href="/"
             className="group flex items-center gap-2.5 transition-transform active:scale-[0.99]"
           >
-            <span className="relative flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 via-chart-2/15 to-chart-1/20 ring-1 ring-border/60 shadow-[0_0_28px_-8px_color-mix(in_oklch,var(--primary)_45%,transparent)] transition-all group-hover:shadow-[0_0_36px_-6px_color-mix(in_oklch,var(--chart-2)_50%,transparent)]">
-              <Sparkles className="size-5 text-primary" aria-hidden />
+            <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-2xl ring-1 ring-border/60 shadow-[0_0_28px_-8px_color-mix(in_oklch,var(--primary)_45%,transparent)] transition-all group-hover:shadow-[0_0_36px_-6px_color-mix(in_oklch,var(--chart-2)_50%,transparent)]">
+              <img src="/brand-mark.svg" alt="" className="size-full object-cover" />
             </span>
             <span className="bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-xl font-bold tracking-tight text-transparent">
               Charlie Coder
             </span>
           </Link>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {navigationItems.map((item) => {
               const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
               return (
@@ -67,7 +67,7 @@ export default function Navigation() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
               {isOpen ? <X className="size-6" /> : <Menu className="size-6" />}

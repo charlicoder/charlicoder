@@ -23,6 +23,7 @@ export const metadata = {
   title: "Charlie Coder - Python Developer & AI Solutions Expert",
   description:
     "Professional Python developer with 14+ years of experience in full-stack web applications, data pipelines, chatbots, and AI-driven solutions.",
+  icons: { icon: "/brand-mark.svg", shortcut: "/brand-mark.svg" },
 }
 
 export default function RootLayout({ children }) {

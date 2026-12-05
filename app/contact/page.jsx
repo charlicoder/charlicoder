@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 
 function Github({ className }) {
     return (
@@ -36,7 +36,7 @@ export default function ContactPage() {
               </div>
               <CardTitle className="font-heading text-2xl tracking-tight">Contact channels</CardTitle>
             </CardHeader>
-            <CardContent className="flex flex-col items-center justify-center gap-8 pb-10 text-center md:flex-row md:gap-12">
+            <CardContent className="flex flex-col items-center justify-center gap-8 pb-10 text-center md:flex-row md:flex-wrap md:gap-12">
               <a
                 href="mailto:charlicoder@gmail.com"
                 className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
@@ -45,6 +45,17 @@ export default function ContactPage() {
                   <Mail className="size-7 text-primary" />
                 </span>
                 <span className="font-medium">charlicoder@gmail.com</span>
+              </a>
+              <a
+                href="https://wa.me/97451235119"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted/60 ring-1 ring-border/60 transition-all group-hover:-translate-y-0.5">
+                  <Phone className="size-7 text-primary" />
+                </span>
+                <span className="font-medium">WhatsApp · +974 5123 5119</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/charlicoder"
