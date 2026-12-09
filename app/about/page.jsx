@@ -393,6 +393,56 @@ export default function AboutPage() {
             description:
                 "Get started with LangGraph to design and orchestrate complex AI workflows and agent interactions.",
         },
+        {
+            title: "Quickstart: LangSmith Essentials",
+            issuer: "LangChain Academy",
+            year: "2025",
+            image: "/langsmith-essentials.png",
+            verificationLink:
+                "https://academy.langchain.com/certificates/d4bdnhxkwn",
+            description:
+                "Trace, evaluate, and monitor LLM applications with LangSmith.",
+        },
+        {
+            title: "Quickstart: LangGraph Essentials - Python",
+            issuer: "LangChain Academy",
+            year: "2025",
+            image: "/langgraph-essentials-python.png",
+            verificationLink:
+                "https://academy.langchain.com/certificates/r8oziawhz7",
+            description:
+                "Build stateful agent workflows in Python with LangGraph fundamentals.",
+        },
+        {
+            title: "Project: Deep Agents",
+            issuer: "LangChain Academy",
+            year: "2025",
+            image: "/deep-agents.png",
+            verificationLink:
+                "https://academy.langchain.com/certificates/gdvtinc4mu",
+            description:
+                "Build long-running agents that plan, delegate to sub-agents, and use tools and memory.",
+        },
+        {
+            title: "Project: Ambient Agents with LangGraph",
+            issuer: "LangChain Academy",
+            year: "2026",
+            image: "/ambient-agents-langgraph.png",
+            verificationLink:
+                "https://academy.langchain.com/certificates/vummfhc3pj",
+            description:
+                "Design background agents that react to events and keep a human in the loop.",
+        },
+        {
+            title: "Foundation: Building Reliable Agents",
+            issuer: "LangChain Academy",
+            year: "2026",
+            image: "/building-reliable-agents.png",
+            verificationLink:
+                "https://academy.langchain.com/certificates/ttnespcadv",
+            description:
+                "Test, evaluate, and harden agents so they behave dependably in production.",
+        },
     ];
 
     return (
@@ -403,6 +453,16 @@ export default function AboutPage() {
                     title="About Me"
                     subtitle="Software engineer with 14+ years building web and mobile products, cloud platforms, and practical AI solutions. Based in Doha and available for company and project work."
                 />
+
+                <div className="mb-10 -mt-4 text-center">
+                    <a
+                        href="#professional-certifications"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                    >
+                        <Award className="h-4 w-4" />
+                        View Professional Certifications
+                    </a>
+                </div>
 
                 <section className="about-recent mb-20">
                     <div className="about-section-heading">
@@ -510,9 +570,14 @@ export default function AboutPage() {
                 </section>
 
                 {/* Professional Certifications */}
-                <section className="mb-20">
+                <section id="professional-certifications" className="mb-20 scroll-mt-24">
                     <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
-                        Professional Certifications
+                        <a
+                            href="#professional-certifications"
+                            className="hover:text-primary transition-colors"
+                        >
+                            Professional Certifications
+                        </a>
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {certifications.map((cert, index) => (
