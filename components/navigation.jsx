@@ -5,13 +5,14 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Menu, X, User, Briefcase, BookOpen, Mail, FileText, Home } from "lucide-react"
+import { Menu, X, User, Briefcase, BookOpen, Mail, FileText, Home, Award } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navigationItems = [
   { name: "Home", href: "/", icon: Home },
   { name: "About Me", href: "/about", icon: User },
   { name: "My Resume", href: "/resume", icon: FileText },
+  { name: "My Certifications", href: "/certifications", icon: Award },
   { name: "My Services", href: "/services", icon: Briefcase },
   { name: "Blogs", href: "/blog", icon: BookOpen },
   { name: "Contact Me", href: "/contact", icon: Mail },
