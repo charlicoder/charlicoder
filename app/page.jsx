@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Code, Database, Brain, Mail, Sparkles, Plug, Cloud } from "lucide-react"
+import { ArrowRight, Code, Database, Brain, Mail, Sparkles, Plug, Cloud, Smartphone } from "lucide-react"
 import { StarMark } from "@/components/page-header"
 import { cn } from "@/lib/utils"
 
@@ -86,6 +86,12 @@ export default function HomePage() {
       description:
         "Production-ready AI agents, RAG pipelines and intelligent chatbots built with LangGraph, CrewAI, AutoGen and vector databases such as Qdrant, Chroma and FAISS. Designed to automate real workflows while keeping people in control of key decisions.",
       featured: true,
+    },
+    {
+      icon: Smartphone,
+      title: "Mobile App Development",
+      description:
+        "Cross-platform iOS and Android apps with intuitive interfaces, secure backend integration and smooth performance, from first build to store release.",
     },
     {
       icon: Database,
@@ -177,20 +183,27 @@ export default function HomePage() {
             <h2>My Quality Services</h2>
           </div>
           <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Left: web + APIs */}
             <div className="contents lg:flex lg:flex-col">
               {[qualityServices[0], qualityServices[1]].map((service) => (
-                <QualityServiceCard key={service.title} service={service} className="mt-[30px]" />
+                <QualityServiceCard key={service.title} service={service} className="mt-[30px] flex-1 justify-center" />
               ))}
             </div>
-            <div className="md:col-span-2 lg:col-span-1 lg:flex">
+            {/* Middle: featured AI card over mobile, staggered like the reference's tall centre card */}
+            <div className="contents lg:flex lg:flex-col">
               <QualityServiceCard
                 service={qualityServices[2]}
-                className="mt-[30px] w-full justify-center lg:my-[30px] lg:mb-0"
+                className="mt-[30px] justify-center md:col-span-2 lg:col-span-1 lg:flex-[1.35]"
+              />
+              <QualityServiceCard
+                service={qualityServices[3]}
+                className="mt-[30px] justify-center md:col-span-2 lg:col-span-1 lg:flex-1"
               />
             </div>
+            {/* Right: data + cloud */}
             <div className="contents lg:flex lg:flex-col">
-              {[qualityServices[3], qualityServices[4]].map((service) => (
-                <QualityServiceCard key={service.title} service={service} className="mt-[30px]" />
+              {[qualityServices[4], qualityServices[5]].map((service) => (
+                <QualityServiceCard key={service.title} service={service} className="mt-[30px] flex-1 justify-center" />
               ))}
             </div>
           </div>

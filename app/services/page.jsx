@@ -7,6 +7,7 @@ import {
   Brain,
   Globe,
   Zap,
+  Smartphone,
   ArrowRight,
   Star,
   Quote,
@@ -43,6 +44,21 @@ export default function ServicesPage() {
       technologies: ["Python", "Django", "FastAPI", "React", "Next.js", "PostgreSQL", "Docker"],
       pricing: "Starting at $5,000",
       timeline: "4-12 weeks",
+    },
+    {
+      icon: Smartphone,
+      title: "Mobile App Development",
+      description:
+        "Cross-platform iOS and Android apps with polished, intuitive interfaces, backed by secure APIs and built for smooth performance and easy store releases.",
+      features: [
+        "iOS & Android from one codebase",
+        "Intuitive, responsive UI",
+        "Secure backend & API integration",
+        "Push notifications & offline support",
+        "App Store & Google Play releases",
+        "Maintenance & feature updates",
+      ],
+      technologies: ["React Native", "Expo", "Flutter", "TypeScript", "FastAPI", "Firebase"],
     },
     {
       icon: Database,
@@ -240,7 +256,13 @@ export default function ServicesPage() {
                 <div
                   key={service.title}
                   id={slugify(service.title)}
-                  className="group relative mt-8 flex scroll-mt-28 flex-col rounded-2xl border-[1.5px] border-transparent bg-card dark:bg-background px-8 py-10 transition-all duration-400 hover:-translate-y-[15px] hover:border-primary hover:bg-secondary"
+                  className={`${
+                    index === services.length - 1 && services.length % 2 === 1
+                      ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)] lg:w-full "
+                      : ""
+                  }${
+                    index === services.length - 1 && services.length % 3 === 1 ? "lg:col-[2/3] " : "lg:col-span-1 "
+                  }group relative mt-8 flex scroll-mt-28 flex-col rounded-2xl border-[1.5px] border-transparent bg-card dark:bg-background px-8 py-10 transition-all duration-400 hover:-translate-y-[15px] hover:border-primary hover:bg-secondary`}
                 >
                   <div className="mb-5 border-b border-[#dadada] pb-5 dark:border-border">
                     {index === 0 ? (
