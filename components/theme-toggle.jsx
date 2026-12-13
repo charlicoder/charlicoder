@@ -30,15 +30,14 @@ export function ThemeToggle({ className }) {
       variant="ghost"
       size="icon"
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-border/60 bg-background/40 backdrop-blur-md transition-all hover:bg-muted/80 hover:shadow-[0_0_24px_-4px_var(--color-ring)]",
+        "group relative size-[46px] overflow-hidden rounded-full border-[1.5px] border-border bg-transparent transition-colors duration-300 hover:border-primary hover:bg-primary",
         className
       )}
       onClick={cycle}
       aria-label={`Color theme: ${label}. Click to cycle.`}
       title={label}
     >
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-chart-2/15 opacity-0 transition-opacity group-hover:opacity-100" />
-      <Icon className="relative z-10 size-[1.1rem] text-foreground" />
+      <Icon className="relative z-10 size-[1.1rem] text-foreground group-hover:text-[#1c1d20]" />
     </Button>
   )
 }

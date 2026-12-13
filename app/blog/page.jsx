@@ -1,10 +1,6 @@
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { PageHeader } from "@/components/page-header"
-import { Calendar, Clock, ArrowRight, Search } from "lucide-react"
+import { Clock, ArrowRight, Search } from "lucide-react"
 
 export default function BlogPage() {
   // Sample blog posts data
@@ -94,6 +90,15 @@ export default function BlogPage() {
 
   const allTags = [...new Set(blogPosts.flatMap((post) => post.tags))]
 
+  // Sidebar categories: each post's lead tag, with how many posts carry it.
+  const categories = [...new Set(blogPosts.map((post) => post.tags[0]))].map((name) => ({
+    name,
+    count: blogPosts.filter((post) => post.tags.includes(name)).length,
+  }))
+
+  const orderedPosts = featuredPost ? [featuredPost, ...regularPosts] : regularPosts
+  const recentPosts = [...blogPosts].sort((a, b) => b.publishDate.localeCompare(a.publishDate)).slice(0, 3)
+
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
@@ -104,140 +109,159 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <PageHeader
-          title="Technical Blog"
-          subtitle="Insights, tutorials, and best practices from 14+ years of Python development, data engineering, and AI implementation."
-        />
+      <PageHeader
+        title="Technical Blog"
+        subtitle="Insights, tutorials, and best practices from 14+ years of Python development, data engineering, and AI implementation."
+      />
 
-        {/* Search and Filter */}
-        <div className="mb-12">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input placeholder="Search articles..." className="pl-10" />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className="cursor-pointer hover:bg-secondary hover:text-secondary-foreground">
-                All Topics
-              </Badge>
-              {allTags.slice(0, 6).map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="outline"
-                  className="cursor-pointer hover:bg-secondary hover:text-secondary-foreground"
+      <div className="mx-auto max-w-7xl pb-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          {/* Sidebar */}
+          <aside className="order-2 space-y-8 lg:order-1">
+            <div className="rounded-2xl bg-muted p-8">
+              <h3 className="mb-6 border-b-[1.5px] border-border pb-4 font-heading text-[26px] font-extrabold text-foreground">
+                Search Here
+              </h3>
+              <form action="#" className="relative" role="search">
+                <input
+                  type="text"
+                  placeholder="Search articles..."
+                  aria-label="Search articles"
+                  className="w-full rounded-lg bg-background py-4 pr-16 pl-5 text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
+                />
+                <button
+                  type="submit"
+                  aria-label="Search"
+                  className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-primary text-[#1c1d20] transition-colors duration-400 hover:bg-foreground hover:text-background"
                 >
-                  {tag}
-                </Badge>
-              ))}
+                  <Search className="size-[18px]" />
+                </button>
+              </form>
             </div>
-          </div>
-        </div>
 
-        {/* Featured Post */}
-        {featuredPost && (
-          <section className="mb-16">
-            <h2 className="text-2xl font-bold text-foreground mb-8">Featured Article</h2>
-            <Card className="overflow-hidden border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]">
-              <div className="md:flex">
-                <div className="md:w-1/2">
-                  <img
-                    src={featuredPost.image || "/placeholder.svg"}
-                    alt={featuredPost.title}
-                    className="w-full h-64 md:h-full object-cover"
-                  />
-                </div>
-                <div className="md:w-1/2 p-8">
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      {formatDate(featuredPost.publishDate)}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {featuredPost.readTime}
+            <div className="rounded-2xl bg-muted p-8">
+              <h3 className="mb-6 border-b-[1.5px] border-border pb-4 font-heading text-[26px] font-extrabold text-foreground">
+                Categories
+              </h3>
+              <ul className="space-y-5">
+                {categories.map((cat) => (
+                  <li
+                    key={cat.name}
+                    className="flex items-center justify-between rounded-lg border-[1.2px] border-transparent bg-background p-4 font-heading font-semibold text-foreground transition-colors duration-400 hover:border-primary hover:bg-secondary"
+                  >
+                    <span>{cat.name}</span>
+                    <span>({String(cat.count).padStart(2, "0")})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-muted p-8">
+              <h3 className="mb-6 border-b-[1.5px] border-border pb-4 font-heading text-[26px] font-extrabold text-foreground">
+                Recent Post
+              </h3>
+              <div className="space-y-5">
+                {recentPosts.map((post) => (
+                  <div key={post.id} className="flex items-center gap-4">
+                    <img
+                      src={post.image || "/placeholder.svg"}
+                      alt=""
+                      className="size-[84px] shrink-0 rounded-lg object-cover"
+                    />
+                    <div>
+                      <h6 className="font-heading text-base leading-snug font-bold text-foreground transition-colors hover:text-primary">
+                        <Link href={`/blog/${post.id}`}>{post.title}</Link>
+                      </h6>
+                      <span className="mt-1 block text-sm">{formatDate(post.publishDate)}</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-foreground mb-4 text-balance">{featuredPost.title}</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed text-pretty">{featuredPost.excerpt}</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {featuredPost.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                  <Button asChild>
-                    <Link href={`/blog/${featuredPost.id}`}>
-                      Read Full Article <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
+                ))}
               </div>
-            </Card>
-          </section>
-        )}
+            </div>
 
-        {/* Regular Posts Grid */}
-        <section>
-          <h2 className="text-2xl font-bold text-foreground mb-8">Latest Articles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {regularPosts.map((post) => (
-              <Card
-                key={post.id}
-                className="overflow-hidden border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
-              >
-                <div className="aspect-video overflow-hidden">
-                  <img src={post.image || "/placeholder.svg"} alt={post.title} className="w-full h-full object-cover" />
-                </div>
-                <CardHeader>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4" />
-                      {formatDate(post.publishDate)}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {post.readTime}
-                    </div>
-                  </div>
-                  <CardTitle className="text-lg leading-tight text-balance">{post.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4 text-sm leading-relaxed text-pretty">{post.excerpt}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {post.tags.slice(0, 3).map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                  <Button asChild variant="outline" size="sm" className="w-full bg-transparent">
-                    <Link href={`/blog/${post.id}`}>
-                      Read More <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
+            <div className="rounded-2xl bg-muted p-8">
+              <h3 className="mb-6 border-b-[1.5px] border-border pb-4 font-heading text-[26px] font-extrabold text-foreground">
+                Tags
+              </h3>
+              <div className="flex flex-wrap gap-x-1.5 gap-y-2.5">
+                {allTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border-[1.2px] border-transparent bg-background px-4 py-2 text-sm leading-none transition-colors duration-400 hover:border-primary hover:bg-primary hover:text-[#1c1d20]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-        {/* Newsletter Signup */}
-        <section className="mt-20">
-          <Card className="mx-auto max-w-4xl border-border/60 bg-muted/50 backdrop-blur-md">
-            <CardContent className="p-8 text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-4">Stay Updated</h2>
-              <p className="text-muted-foreground mb-6 text-pretty">
+            <div className="rounded-2xl bg-[#1c1d20] p-8 text-[#bbbcbc]">
+              <h3 className="mb-6 border-b-[1.5px] border-[#3a3a3c] pb-4 font-heading text-[26px] font-extrabold text-white">
+                Stay Updated
+              </h3>
+              <p className="mb-5 text-pretty">
                 Get the latest articles on Python development, AI, and data engineering delivered to your inbox.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <Input placeholder="Enter your email" className="flex-1" />
-                <Button>Subscribe</Button>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
+              <form action="#" className="space-y-3">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  aria-label="Email address"
+                  className="w-full rounded-lg bg-white/5 px-5 py-4 text-white outline-none ring-1 ring-white/10 placeholder:text-[#888] focus:ring-[#28e98c]"
+                />
+                <button
+                  type="submit"
+                  className="w-full rounded-full bg-[#28e98c] py-4 font-heading font-semibold text-[#1c1d20] transition-colors hover:bg-white"
+                >
+                  Subscribe
+                </button>
+              </form>
+            </div>
+          </aside>
+
+          {/* Posts */}
+          <div className="order-1 space-y-8 lg:order-2 lg:ml-5">
+            {orderedPosts.map((post) => (
+              <article key={post.id} className="rounded-2xl border-[1.5px] border-border">
+                <Link href={`/blog/${post.id}`} className="block overflow-hidden rounded-t-2xl">
+                  <img
+                    src={post.image || "/placeholder.svg"}
+                    alt={post.title}
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </Link>
+                <div className="px-6 pt-5 pb-8 sm:px-[38px]">
+                  <ul className="mb-2.5 flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px]">
+                    <li className="text-primary">{post.tags[0]}</li>
+                    <li className="flex items-center gap-1.5">
+                      <span className="size-[5px] rounded-full bg-muted-foreground" />
+                      {formatDate(post.publishDate)}
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <Clock className="size-4" />
+                      {post.readTime}
+                    </li>
+                    {post.featured ? (
+                      <li className="rounded-full bg-foreground px-2.5 py-0.5 font-heading text-xs font-semibold text-background">
+                        Featured
+                      </li>
+                    ) : null}
+                  </ul>
+                  <h3 className="mb-2.5 font-heading text-2xl leading-tight font-extrabold text-balance text-foreground transition-colors hover:text-primary md:text-[32px]">
+                    <Link href={`/blog/${post.id}`}>{post.title}</Link>
+                  </h3>
+                  <p className="mb-3 text-pretty">{post.excerpt}</p>
+                  <Link href={`/blog/${post.id}`} className="group mt-1.5 inline-flex items-center gap-3">
+                    <span className="x-circle-btn">
+                      <ArrowRight className="size-4" />
+                    </span>
+                    <span className="font-heading font-semibold text-foreground">Read More</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   )

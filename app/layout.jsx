@@ -4,12 +4,19 @@ import { SiteBackground } from "@/components/site-background"
 import { SiteFooter } from "@/components/site-footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
+import { Inter, Manrope, JetBrains_Mono } from "next/font/google"
 import { cn } from "@/lib/utils"
 
-const sans = Plus_Jakarta_Sans({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+})
+
+const heading = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-heading-face",
   display: "swap",
 })
 
@@ -28,7 +35,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cn(sans.variable, mono.variable)} suppressHydrationWarning>
+    <html lang="en" className={cn(sans.variable, heading.variable, mono.variable)} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteBackground />

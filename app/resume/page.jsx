@@ -459,7 +459,7 @@ export default function ResumePage() {
             <div className="mx-auto max-w-6xl">
                 <div className="mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
                     <PageHeader align="left" className="mb-0 sm:max-w-2xl" title="Resume" subtitle="Professional experience and qualifications." />
-                    <Button className="flex w-fit items-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-chart-2 text-primary-foreground shadow-[0_18px_50px_-18px_color-mix(in_oklch,var(--primary)_55%,transparent)] hover:brightness-110">
+                    <Button size="lg" className="flex w-fit items-center gap-2">
                         <Download className="h-4 w-4" />
                         <Link target="_blank" href={"/Resume_Of_K_Md_Mamunur_Rashid_2025_v3.pdf"}>
                             Download PDF

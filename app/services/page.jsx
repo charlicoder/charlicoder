@@ -1,8 +1,5 @@
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader, StarMark } from "@/components/page-header"
 import {
   Code,
   Database,
@@ -10,11 +7,23 @@ import {
   Brain,
   Globe,
   Zap,
-  Users,
-  CheckCircle,
   ArrowRight,
   Star,
+  Quote,
+  Search,
+  PenTool,
+  FlaskConical,
+  Rocket,
 } from "lucide-react"
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+
+const stepIcons = [Search, PenTool, FlaskConical, Rocket]
 
 export default function ServicesPage() {
   const services = [
@@ -162,149 +171,227 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <PageHeader
-          title="My Services"
-          subtitle="Comprehensive Python development services to help you build scalable, efficient, and innovative solutions for your business needs."
-        />
+      <PageHeader
+        title="My Services"
+        subtitle="Comprehensive Python development services to help you build scalable, efficient, and innovative solutions for your business needs."
+        className="mb-0 md:mb-0"
+      />
 
-        {/* Services Grid */}
-        <section className="mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {/* Services list — dark band */}
+      <section className="x-section-dark relative left-1/2 w-screen -translate-x-1/2 py-20 md:py-[100px]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="x-section-title mb-10 text-center">
+            <span className="x-tag-plain text-white">
+              <StarMark />
+              My Services
+            </span>
+            <h2>
+              Quality <span>Services</span> I Offer
+            </h2>
+          </div>
+
+          <div className="space-y-5">
+            {services.map((service, index) => (
+              <a
+                key={service.title}
+                href={`#${slugify(service.title)}`}
+                className="group flex flex-col gap-4 overflow-hidden rounded-2xl border-[1.5px] border-[rgba(102,102,102,0.24)] p-6 transition-colors duration-400 hover:border-[#28e98c] md:flex-row md:items-center md:justify-between md:gap-10"
+              >
+                <div className="flex shrink-0 items-center gap-8 md:w-[360px] md:gap-12">
+                  <span className="font-heading text-xl font-bold text-[#666]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h4 className="font-heading text-xl font-extrabold text-white transition-colors group-hover:text-[#28e98c]">
+                    {service.title}
+                  </h4>
+                </div>
+                <p className="flex-1 text-[#bbbcbc]">{service.description}</p>
+                <div className="relative flex shrink-0 items-center gap-4 transition-all duration-400 md:left-[110px] md:group-hover:left-0">
+                  <span className="flex size-8 items-center justify-center rounded-full border-[1.5px] border-[#28e98c] text-[#28e98c] transition-colors group-hover:bg-[#28e98c] group-hover:text-[#1c1d20]">
+                    <ArrowRight className="size-4 -rotate-45" />
+                  </span>
+                  <span className="whitespace-nowrap text-[#28e98c] transition-opacity md:opacity-0 md:group-hover:opacity-100">
+                    Read More
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service details — pricing-card style */}
+      <section className="x-section-soft relative left-1/2 w-screen -translate-x-1/2 py-20 md:py-[100px]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="x-section-title mb-4 text-center">
+            <span className="x-tag-plain text-foreground">
+              <StarMark />
+              What&apos;s Included
+            </span>
+            <h2>
+              Service <span>Details</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon
               return (
-                <Card
-                  key={index}
-                  className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+                <div
+                  key={service.title}
+                  id={slugify(service.title)}
+                  className="group relative mt-8 flex scroll-mt-28 flex-col rounded-2xl border-[1.5px] border-transparent bg-card dark:bg-background px-8 py-10 transition-all duration-400 hover:-translate-y-[15px] hover:border-primary hover:bg-secondary"
                 >
-                  <CardHeader>
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="rounded-xl bg-gradient-to-br from-primary/15 via-chart-2/10 to-transparent p-3 ring-1 ring-border/60">
-                        <Icon className="size-8 text-primary" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-xl text-foreground">{service.title}</CardTitle>
-                        <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
-
-                        </div>
-                      </div>
+                  <div className="mb-5 border-b border-[#dadada] pb-5 dark:border-border">
+                    {index === 0 ? (
+                      <span className="absolute top-3 right-3 rounded-full bg-foreground px-2 py-1 font-heading text-sm font-semibold leading-none text-background">
+                        Most Requested
+                      </span>
+                    ) : null}
+                    <div className="mb-5 flex size-14 items-center justify-center rounded-full border-[1.5px] border-primary bg-background transition-colors group-hover:bg-primary">
+                      <Icon className="size-6 text-foreground group-hover:text-[#1c1d20]" />
                     </div>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
+                    <h4 className="font-heading text-xl font-extrabold text-foreground">{service.title}</h4>
+                    <p className="mt-3">{service.description}</p>
+                  </div>
 
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-foreground mb-3">Key Features:</h4>
-                      <ul className="space-y-2">
-                        {service.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <CheckCircle className="h-4 w-4 shrink-0 text-primary" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <ul className="space-y-2.5">
+                    {service.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2.5 text-foreground">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-[#1c1d20]">
+                          <ArrowRight className="size-3" />
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-foreground mb-3">Technologies:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {service.technologies.map((tech) => (
-                          <Badge key={tech} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {service.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full bg-background px-3 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
-                    <Button asChild className="w-full">
-                      <Link href="/contact">
-                        Get Started <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+                  <div className="min-h-7 flex-1" />
+                  <Link
+                    href="/contact"
+                    className="flex items-center justify-center gap-2 rounded-full border border-primary py-[18px] font-heading font-semibold leading-none text-foreground transition-colors hover:bg-primary hover:text-[#1c1d20]"
+                  >
+                    Get Started <ArrowRight className="size-4 -rotate-45" />
+                  </Link>
+                </div>
               )
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Process */}
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold text-center mb-12 text-foreground">My Development Process</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {processSteps.map((step, index) => (
-              <Card
-                key={index}
-                className="border-border/60 bg-card/55 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
-              >
-                <CardContent className="p-6">
-                  <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-2 text-lg font-bold text-primary-foreground shadow-lg">
-                    {step.step}
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground text-sm text-pretty">{step.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+      {/* Process — "how it works" */}
+      <section className="py-20 md:py-[100px]">
+        <div className="mx-auto max-w-7xl">
+          <div className="x-section-title mb-4 text-center">
+            <span className="x-tag">
+              <StarMark />
+              How It Works
+            </span>
+            <h2>My Development Process</h2>
           </div>
-        </section>
 
-        {/* Testimonials */}
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold text-center mb-12 text-foreground">Testimonials</h2>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {testimonials.map((testimonial, index) => (
-              <Card
-                key={index}
-                className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => {
+              const Icon = stepIcons[index] || Rocket
+              return (
+                <div key={step.step} className="group mt-8 text-center">
+                  <div className="relative mx-auto flex size-[90px] items-center justify-center rounded-full border-[1.5px] border-primary bg-background transition-colors duration-400 group-hover:bg-primary">
+                    <Icon className="size-8 text-foreground group-hover:text-[#1c1d20]" />
+                    <span className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full bg-foreground font-heading text-xs font-bold text-background">
+                      {step.step.padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h4 className="mt-5 mb-2.5 font-heading text-xl font-extrabold text-foreground">{step.title}</h4>
+                  <p className="mx-auto max-w-xs text-pretty">{step.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="x-section-soft relative left-1/2 w-screen -translate-x-1/2 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="x-section-title mb-4 text-center">
+            <span className="x-tag-plain text-foreground">
+              <StarMark />
+              Testimonials
+            </span>
+            <h2>
+              What People <span>Say</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {testimonials.map((testimonial) => (
+              <div
+                key={testimonial.name}
+                className="mt-8 flex flex-col rounded-2xl border-[1.5px] border-transparent bg-card dark:bg-background p-8 transition-colors duration-400 hover:border-primary"
               >
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-1 mb-4">
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="flex items-center gap-1">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="size-4 fill-primary/25 text-primary" />
+                      <Star key={i} className="size-4 fill-primary text-primary" />
                     ))}
                   </div>
-                  <p className="mb-4 text-pretty italic text-muted-foreground">
-                    &ldquo;{testimonial.text}&rdquo;
-                  </p>
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.company}</p>
-                  </div>
-                </CardContent>
-              </Card>
+                  <Quote className="size-9 fill-primary text-primary" />
+                </div>
+                <p className="mb-6 flex-1 text-pretty text-foreground/80">&ldquo;{testimonial.text}&rdquo;</p>
+                <div className="border-t-[1.5px] border-border pt-5">
+                  <p className="font-heading text-lg font-extrabold text-foreground">{testimonial.name}</p>
+                  <p className="text-sm">{testimonial.company}</p>
+                </div>
+              </div>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* CTA Section */}
-        <section className="text-center">
-          <Card className="mx-auto max-w-4xl overflow-hidden border-border/40 bg-gradient-to-br from-primary via-chart-1 to-chart-2 text-primary-foreground shadow-[0_28px_80px_-40px_color-mix(in_oklch,var(--primary)_45%,transparent)]">
-            <CardContent className="p-12">
-              <Users className="h-16 w-16 mx-auto mb-6 opacity-90" />
-              <h2 className="text-3xl font-bold mb-6 text-balance">Ready to Start Your Project?</h2>
-              <p className="text-xl mb-8 opacity-90 text-pretty">
-                Let&apos;s discuss your requirements and see how I can help bring your ideas to life with cutting-edge Python
-                solutions.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" variant="secondary">
-                  <Link href="/contact">Get Free Consultation</Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary bg-transparent"
-                >
-                  <Link href="/resume">View My Experience</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-      </div>
+      {/* CTA — dark band */}
+      <section className="x-section-dark relative left-1/2 -mb-12 w-screen -translate-x-1/2 border-b-[1.5px] border-[#3a3a3c] py-20 md:py-24">
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6">
+          <h6 className="mb-5 font-heading text-lg font-semibold text-[#bbbcbc]">
+            Have a project in mind?{" "}
+            <Link href="/contact" className="text-[#28e98c] underline underline-offset-4">
+              Let&apos;s talk!
+            </Link>
+          </h6>
+          <h2 className="text-balance font-heading text-4xl font-extrabold md:text-6xl">
+            Ready to Start Your <span className="text-[#28e98c]">Project?</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-pretty text-lg">
+            Let&apos;s discuss your requirements and see how I can help bring your ideas to life with cutting-edge Python
+            solutions.
+          </p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#28e98c] px-8 py-5 font-heading font-semibold leading-none text-[#1c1d20] transition-colors hover:bg-white"
+            >
+              Get Free Consultation
+              <ArrowRight className="size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+            </Link>
+            <Link
+              href="/resume"
+              className="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#28e98c] px-8 py-5 font-heading font-semibold leading-none text-[#28e98c] transition-colors hover:bg-[#28e98c] hover:text-[#1c1d20]"
+            >
+              View My Experience
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Mail } from "lucide-react"
+import { Mail, ArrowRight } from "lucide-react"
 
 function Github({ className }) {
   return (
@@ -17,39 +17,104 @@ function Linkedin({ className }) {
   )
 }
 
+const usefulLinks = [
+  { name: "About Me", href: "/about" },
+  { name: "My Resume", href: "/resume" },
+  { name: "My Certifications", href: "/certifications" },
+  { name: "Blogs", href: "/blog" },
+]
+
+const serviceLinks = [
+  { name: "Full-Stack Web Development", href: "/services" },
+  { name: "Data Pipeline Development", href: "/services" },
+  { name: "Chatbot Development", href: "/services" },
+  { name: "AI & Machine Learning", href: "/services" },
+]
+
+const socials = [
+  { name: "GitHub", href: "https://github.com/charlicoder", Icon: Github, external: true },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/charlicoder", Icon: Linkedin, external: true },
+  { name: "Email", href: "mailto:charlie@charlicoder.com", Icon: Mail },
+]
+
 export function SiteFooter() {
   return (
-    <footer className="relative mt-auto border-t border-border/60 bg-card/30 py-10 backdrop-blur-xl">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
-        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Charlie Coder. All rights reserved.</p>
-        <div className="flex items-center gap-5">
-          <a
-            href="https://github.com/charlicoder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Github className="h-6 w-6" />
-            <span className="sr-only">GitHub</span>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/charlicoder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Linkedin className="h-6 w-6" />
-            <span className="sr-only">LinkedIn</span>
-          </a>
-          <a
-            href="mailto:charlie@charlicoder.com"
-            className="text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Mail className="h-6 w-6" />
-            <span className="sr-only">Email</span>
-          </a>
-          <Link href="/contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+    <footer className="relative mt-auto overflow-hidden bg-[#1c1d20] text-[#bbbbbc]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 pt-[70px] pb-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex size-10 items-center justify-center overflow-hidden rounded-full ring-[1.5px] ring-[#28e98c]">
+                <img src="/brand-mark.svg" alt="" className="size-full object-cover" />
+              </span>
+              <span className="font-heading text-[22px] font-extrabold text-white">
+                Charlie<span className="text-[#28e98c]">Coder</span>
+              </span>
+            </Link>
+            <p className="mt-5 max-w-xs">
+              Python developer and AI solutions expert building web apps, data pipelines and intelligent chatbots.
+            </p>
+            <Link
+              href="/contact"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-[#28e98c] px-6 py-3.5 font-heading text-[15px] font-semibold leading-none text-[#1c1d20] transition-colors hover:bg-white"
+            >
+              Let&apos;s Talk
+              <ArrowRight className="size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+            </Link>
+          </div>
+
+          <div>
+            <h4 className="mb-5 font-heading text-xl font-extrabold text-white">Useful Links</h4>
+            <ul className="space-y-2.5">
+              {usefulLinks.map((l) => (
+                <li key={l.name} className="transition-all duration-300 hover:ml-1.5">
+                  <Link href={l.href} className="transition-colors hover:text-[#28e98c]">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-5 font-heading text-xl font-extrabold text-white">Services</h4>
+            <ul className="space-y-2.5">
+              {serviceLinks.map((l) => (
+                <li key={l.name} className="transition-all duration-300 hover:ml-1.5">
+                  <Link href={l.href} className="transition-colors hover:text-[#28e98c]">
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-5 font-heading text-xl font-extrabold text-white">Contact</h4>
+            <a href="mailto:charlie@charlicoder.com" className="break-all transition-colors hover:text-[#28e98c]">
+              charlie@charlicoder.com
+            </a>
+            <div className="mt-6 flex items-center gap-3 border-t-[1.5px] border-[#3a3a3c] pt-5">
+              {socials.map(({ name, href, Icon, external }) => (
+                <a
+                  key={name}
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="flex size-10 items-center justify-center rounded-full border-[1.5px] border-[rgba(102,102,102,0.24)] text-white transition-colors hover:border-[#28e98c] hover:bg-[#28e98c] hover:text-[#1c1d20]"
+                >
+                  <Icon className="size-4" />
+                  <span className="sr-only">{name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-4 border-t-[1.5px] border-[#3a3a3c] py-5 text-sm sm:flex-row">
+          <p className="text-white">
+            Copyright © {new Date().getFullYear()} <span className="text-[#28e98c]">Charlie Coder</span>. All rights reserved.
+          </p>
+          <Link href="/contact" className="text-white transition-colors hover:text-[#28e98c]">
             Contact
           </Link>
         </div>
