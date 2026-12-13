@@ -373,3 +373,27 @@
   border-color: var(--x-theme);
   background-color: var(--x-mint);
 }
+
+/* About page story: larger, justified editorial text with a drop cap */
+.about-story p {
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+  line-height: 1.9;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+@media (min-width: 768px) {
+  .about-story p {
+    font-size: 1.1875rem;
+  }
+}
+.about-story p:first-child::first-letter {
+  float: left;
+  margin: 0.35rem 0.75rem 0 0;
+  font-family: var(--font-heading-face), sans-serif;
+  font-size: 4.25rem;
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--x-theme);
+}

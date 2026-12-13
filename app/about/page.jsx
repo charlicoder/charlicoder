@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/page-header";
+import Link from "next/link";
+import { PageHeader, StarMark } from "@/components/page-header";
 import { certifications } from "@/lib/certifications";
 import {
     Calendar,
@@ -12,9 +13,28 @@ import {
     Database,
     Zap,
     ExternalLink,
+    Brain,
+    Smartphone,
+    Server,
+    ArrowRight,
 } from "lucide-react";
 
 export default function AboutPage() {
+    const coreExpertise = [
+        { icon: Code2, title: "Full-Stack Engineering", detail: "Python, Django, FastAPI, Node.js, React, Next.js" },
+        { icon: Smartphone, title: "Mobile Applications", detail: "Cross-platform iOS & Android apps with React Native" },
+        { icon: Brain, title: "AI Engineering", detail: "LLM agents, RAG chatbots, semantic search, evaluation" },
+        { icon: Database, title: "Data Engineering", detail: "ETL automation and analytics at scale" },
+        { icon: Server, title: "Cloud, DevOps & Networks", detail: "AWS, Docker, Kubernetes, CI/CD, server administration" },
+    ];
+
+    const story = [
+        "My career began in network engineering and systems administration, where I managed web, VoIP and database servers, secured network infrastructure and supported on-site and remote teams. That foundation still shapes how I build software today: with a clear understanding of the environments it runs in and an uncompromising focus on security, reliability and performance.",
+        "On the backend, I specialize in Python (Django, Django REST Framework, FastAPI and Celery) and Node.js, architecting microservices, RESTful APIs and event-driven systems that scale with the business. On the frontend, I craft responsive, user-centered experiences with React, Next.js and React Native, from customer-facing web platforms to mobile apps published on the App Store and Google Play.",
+        "Today my focus is AI engineering: LLM-powered agents, retrieval-augmented chatbots, semantic search and intelligent workflow automation built with LangChain, LangGraph, AutoGen, Hugging Face and modern vector databases. I treat AI as engineering rather than experimentation, pairing test-driven development with rigorous evaluation, monitoring and debugging so every agent is accurate, consistent and ready for production. This work is underpinned by solid data engineering experience in ETL automation and analytics with PostgreSQL, MongoDB, Snowflake and Pandas.",
+        "I deploy with Docker, Kubernetes, AWS and CI/CD pipelines, and use AI-assisted development tools such as Claude, Cursor and Antigravity to deliver faster without compromising quality. Most recently, I built the UshSpa mobile app, the ushwellness.com voucher platform and a suite of internal finance, customer-service and booking tools. Whether working independently or within cross-functional teams, my goal is always the same: secure, scalable and maintainable solutions that create measurable value.",
+    ];
+
     const timeline = [
         {
             year: "Recent Project Work",
@@ -387,32 +407,72 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Personal Story */}
-                <section className="mb-20">
-                    <Card className="mx-auto max-w-4xl border-border/60 bg-card/55 backdrop-blur-md transition-all hover:shadow-[0_24px_70px_-44px_color-mix(in_oklch,var(--primary)_35%,transparent)]">
-                        <CardHeader>
-                            <CardTitle className="text-2xl text-center">
-                                About Me &amp; My Journey
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="prose prose-lg max-w-none">
-                            <p className="text-muted-foreground leading-relaxed mb-4">
-                                I&apos;m a Python and JavaScript developer with over 16 years of experience designing, building and maintaining scalable software, from full-stack web and mobile applications to data pipelines, agentic chatbots, automation systems and AI-driven solutions. My career began in network engineering, which gives me an end-to-end view: I build intelligent products and understand the servers, networks and security that keep them running reliably across diverse industries.
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed mb-4">
-                                On the backend I work primarily with Python (Django, Django REST Framework, FastAPI, Celery) and Node.js, designing microservices, RESTful APIs and event-driven architectures. On the frontend I use React, Next.js and React Native to deliver responsive, user-focused web and mobile experiences.
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed mb-4">
-                                In AI engineering, I build LLM-powered agents, RAG-based chatbots, semantic search and workflow automation with LangChain, LangGraph, AutoGen, Hugging Face and vector databases. I apply test-driven development together with structured agent testing, evaluation and monitoring, so AI systems stay accurate, consistent and production-ready. My data engineering work covers ETL automation and analytics with PostgreSQL, MongoDB, Snowflake and Pandas.
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed mb-4">
-                                As a network engineer and administrator, I have managed web, VoIP and database servers, network infrastructure, system security and monitoring, and provided technical support for on-site and remote users. Today I ship with Docker, Kubernetes, AWS and CI/CD pipelines, and I use AI development tools such as Claude, Cursor and Antigravity to deliver faster without compromising quality.
-                            </p>
-                            <p className="text-muted-foreground leading-relaxed">
-                                Most recently, I developed UshSpa in React Native for Apple and Android, built ushwellness.com for spa vouchers, and delivered internal finance, customer service and appointment tools. I&apos;m now focused on agentic AI and business automation that helps teams work smarter while keeping people in control of key decisions.
-                            </p>
-                        </CardContent>
-                    </Card>
+                {/* About Me & My Journey */}
+                <section className="mb-24">
+                    <div className="overflow-hidden rounded-3xl border-[1.5px] border-border bg-muted">
+                        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                            {/* Left: heading, lead and core expertise */}
+                            <div className="border-b-[1.5px] border-border p-8 md:p-12 lg:border-r-[1.5px] lg:border-b-0">
+                                <span className="x-tag">
+                                    <StarMark />
+                                    About Me
+                                </span>
+                                <h2 className="mt-5 font-heading text-[34px] leading-[1.15] font-extrabold text-foreground md:text-[44px]">
+                                    Building intelligent software for <span className="text-primary">16+ years</span>
+                                </h2>
+                                <p className="mt-6 font-heading text-xl leading-relaxed font-semibold text-foreground/90 md:text-[22px]">
+                                    I design and deliver production-grade software that solves real business problems, combining
+                                    full-stack engineering with deep expertise in AI, data and infrastructure.
+                                </p>
+
+                                <ul className="mt-8 space-y-3">
+                                    {coreExpertise.map(({ icon: Icon, title, detail }) => (
+                                        <li
+                                            key={title}
+                                            className="group flex items-center gap-4 rounded-2xl border-[1.5px] border-transparent bg-background p-4 transition-colors duration-400 hover:border-primary hover:bg-secondary"
+                                        >
+                                            <span className="flex size-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-primary text-primary transition-colors duration-400 group-hover:bg-primary group-hover:text-[#1c1d20]">
+                                                <Icon className="size-5" />
+                                            </span>
+                                            <span>
+                                                <span className="block font-heading text-base font-extrabold text-foreground">{title}</span>
+                                                <span className="block text-sm text-muted-foreground">{detail}</span>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <div className="mt-8 flex flex-wrap gap-3">
+                                    <Link
+                                        href="/contact"
+                                        className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-heading font-semibold leading-none text-[#1c1d20] transition-colors hover:bg-foreground hover:text-background"
+                                    >
+                                        Let&apos;s Talk
+                                        <ArrowRight className="size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+                                    </Link>
+                                    <Link
+                                        href="/resume"
+                                        className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-primary px-7 py-4 font-heading font-semibold leading-none text-foreground transition-colors hover:bg-primary hover:text-[#1c1d20]"
+                                    >
+                                        View Resume
+                                    </Link>
+                                </div>
+                            </div>
+
+                            {/* Right: story */}
+                            <div className="p-8 md:p-12">
+                                <h3 className="mb-6 flex items-center gap-3 font-heading text-2xl font-extrabold text-foreground">
+                                    <span className="h-[2px] w-10 rounded-full bg-primary" />
+                                    My Journey
+                                </h3>
+                                <div className="about-story space-y-6">
+                                    {story.map((paragraph, index) => (
+                                        <p key={index}>{paragraph}</p>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 {/* Timeline */}
