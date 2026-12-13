@@ -2,7 +2,9 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Code, Database, Bot, Brain, Mail, Sparkles } from "lucide-react"
+import { ArrowRight, Code, Database, Brain, Mail, Sparkles, Plug, Cloud } from "lucide-react"
+import { StarMark } from "@/components/page-header"
+import { cn } from "@/lib/utils"
 
 function Github({ className }) {
   return (
@@ -17,6 +19,26 @@ function Linkedin({ className }) {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
     </svg>
+  )
+}
+
+function QualityServiceCard({ service, className }) {
+  const Icon = service.icon
+  return (
+    <div
+      className={cn(
+        "group flex flex-col items-center rounded-2xl border-[1.5px] border-border bg-muted p-[30px] text-center transition-all duration-400 hover:border-primary hover:bg-secondary",
+        className
+      )}
+    >
+      <div className="mx-auto mb-5 flex size-[70px] items-center justify-center rounded-full border-[1.5px] border-primary text-primary transition-colors duration-400 group-hover:bg-primary group-hover:text-[#1c1d20]">
+        <Icon className="size-7" strokeWidth={1.75} />
+      </div>
+      <h4 className="mb-2.5 font-heading text-2xl leading-tight font-extrabold text-foreground transition-colors group-hover:text-primary">
+        <Link href="/services">{service.title}</Link>
+      </h4>
+      <p className="text-pretty">{service.description}</p>
+    </div>
   )
 }
 
@@ -45,26 +67,37 @@ export default function HomePage() {
     "AutoGen",
   ]
 
-  const highlights = [
+  const qualityServices = [
     {
       icon: Code,
-      title: "Full-Stack Development",
-      description: "Building scalable web applications with modern technologies",
+      title: "Full-Stack Web Development",
+      description:
+        "End-to-end web applications built with Python, Django, FastAPI, React and Next.js, engineered for performance, security and long-term maintainability.",
     },
     {
-      icon: Database,
-      title: "Data Pipelines",
-      description: "Designing efficient data processing and ETL systems",
-    },
-    {
-      icon: Bot,
-      title: "Chatbot Development",
-      description: "Creating intelligent conversational AI solutions",
+      icon: Plug,
+      title: "API Development & Integration",
+      description:
+        "Well-documented REST and GraphQL APIs, microservices and third-party integrations that connect your products, payments and business systems reliably.",
     },
     {
       icon: Brain,
-      title: "AI Solutions",
-      description: "Implementing machine learning and AI-driven applications",
+      title: "Agentic AI & LLM Solutions",
+      description:
+        "Production-ready AI agents, RAG pipelines and intelligent chatbots built with LangGraph, CrewAI, AutoGen and vector databases such as Qdrant, Chroma and FAISS. Designed to automate real workflows while keeping people in control of key decisions.",
+      featured: true,
+    },
+    {
+      icon: Database,
+      title: "Data Engineering & Pipelines",
+      description:
+        "Scalable ETL and real-time data pipelines using Python, Kafka, Redis and PostgreSQL that turn high-volume data into dependable business insight.",
+    },
+    {
+      icon: Cloud,
+      title: "Cloud Architecture & DevOps",
+      description:
+        "Secure, cost-efficient AWS infrastructure with Docker, Kubernetes and CI/CD pipelines for smooth deployments and confident scaling.",
     },
   ]
 
@@ -134,31 +167,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
+      <section className="px-4 py-20 sm:px-6 md:py-[100px] lg:px-8">
         <div className="mx-auto max-w-7xl">
-            <h2 className="mb-14 text-center font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            What I Do Best
-          </h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {highlights.map((highlight, index) => {
-              const Icon = highlight.icon
-              return (
-                <Card
-                  key={index}
-                  className="group border-border/60 bg-card/55 text-center shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_-40px_color-mix(in_oklch,var(--primary)_35%,transparent)]"
-                >
-                  <CardContent className="p-6">
-                    <div className="mb-4 flex justify-center">
-                      <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 via-chart-2/10 to-transparent ring-1 ring-border/60 transition-transform group-hover:scale-105">
-                        <Icon className="size-7 text-primary" />
-                      </span>
-                    </div>
-                    <h3 className="mb-3 font-heading text-xl font-semibold text-foreground">{highlight.title}</h3>
-                    <p className="text-pretty text-muted-foreground">{highlight.description}</p>
-                  </CardContent>
-                </Card>
-              )
-            })}
+          <div className="x-section-title mb-2 text-center">
+            <span className="x-tag">
+              <StarMark />
+              My Services
+            </span>
+            <h2>My Quality Services</h2>
+          </div>
+          <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="contents lg:flex lg:flex-col">
+              {[qualityServices[0], qualityServices[1]].map((service) => (
+                <QualityServiceCard key={service.title} service={service} className="mt-[30px]" />
+              ))}
+            </div>
+            <div className="md:col-span-2 lg:col-span-1 lg:flex">
+              <QualityServiceCard
+                service={qualityServices[2]}
+                className="mt-[30px] w-full justify-center lg:my-[30px] lg:mb-0"
+              />
+            </div>
+            <div className="contents lg:flex lg:flex-col">
+              {[qualityServices[3], qualityServices[4]].map((service) => (
+                <QualityServiceCard key={service.title} service={service} className="mt-[30px]" />
+              ))}
+            </div>
           </div>
         </div>
       </section>
