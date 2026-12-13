@@ -409,15 +409,15 @@ export default function AboutPage() {
 
                 {/* About Me & My Journey */}
                 <section className="mb-24">
-                    <div className="overflow-hidden rounded-3xl border-[1.5px] border-border bg-muted">
+                    <div className="-mx-2 overflow-hidden rounded-3xl border-[1.5px] border-border bg-muted sm:mx-0">
                         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                             {/* Left: heading, lead and core expertise */}
-                            <div className="border-b-[1.5px] border-border p-8 md:p-12 lg:border-r-[1.5px] lg:border-b-0">
+                            <div className="border-b-[1.5px] border-border p-6 sm:p-8 md:p-12 lg:border-r-[1.5px] lg:border-b-0">
                                 <span className="x-tag">
                                     <StarMark />
                                     About Me
                                 </span>
-                                <h2 className="mt-5 font-heading text-[34px] leading-[1.15] font-extrabold text-foreground md:text-[44px]">
+                                <h2 className="mt-5 font-heading text-[30px] leading-[1.15] font-extrabold text-foreground sm:text-[34px] md:text-[44px]">
                                     Building intelligent software for <span className="text-primary">16+ years</span>
                                 </h2>
                                 <p className="mt-6 font-heading text-xl leading-relaxed font-semibold text-foreground/90 md:text-[22px]">
@@ -460,7 +460,7 @@ export default function AboutPage() {
                             </div>
 
                             {/* Right: story */}
-                            <div className="p-8 md:p-12">
+                            <div className="p-6 sm:p-8 md:p-12">
                                 <h3 className="mb-6 flex items-center gap-3 font-heading text-2xl font-extrabold text-foreground">
                                     <span className="h-[2px] w-10 rounded-full bg-primary" />
                                     My Journey

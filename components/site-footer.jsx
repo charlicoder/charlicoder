@@ -26,6 +26,7 @@ const usefulLinks = [
 
 const serviceLinks = [
   { name: "Full-Stack Web Development", href: "/services" },
+  { name: "Mobile App Development", href: "/services" },
   { name: "Data Pipeline Development", href: "/services" },
   { name: "Chatbot Development", href: "/services" },
   { name: "AI & Machine Learning", href: "/services" },
@@ -48,7 +49,7 @@ export function SiteFooter() {
                 <img src="/brand-mark.svg" alt="" className="size-full object-cover" />
               </span>
               <span className="font-heading text-[22px] font-extrabold text-white">
-                Charlie<span className="text-[#28e98c]">Coder</span>
+                charli<span className="text-[#28e98c]">coder</span>
               </span>
             </Link>
             <p className="mt-5 max-w-xs">
@@ -112,7 +113,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t-[1.5px] border-[#3a3a3c] py-5 text-sm sm:flex-row">
           <p className="text-white">
-            Copyright © {new Date().getFullYear()} <span className="text-[#28e98c]">Charlie Coder</span>. All rights reserved.
+            Copyright © {new Date().getFullYear()} <span className="text-[#28e98c]">charlicoder</span>. All rights reserved.
           </p>
           <Link href="/contact" className="text-white transition-colors hover:text-[#28e98c]">
             Contact

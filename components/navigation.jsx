@@ -25,17 +25,17 @@ export default function Navigation() {
   return (
     <header className="sticky top-0 z-50 border-b-[1.5px] border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <nav className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex h-[76px] items-center justify-between gap-6">
+        <div className="flex h-[68px] items-center justify-between gap-4 sm:h-[76px] sm:gap-6">
           <Link href="/" className="group flex shrink-0 items-center gap-2.5" onClick={() => setIsOpen(false)}>
             <span className="relative flex size-10 items-center justify-center overflow-hidden rounded-full ring-[1.5px] ring-primary">
               <img src="/brand-mark.svg" alt="" className="size-full object-cover" />
             </span>
-            <span className="font-heading text-[22px] font-extrabold tracking-tight text-foreground">
-              Charlie<span className="text-primary">Coder</span>
+            <span className="font-heading text-xl font-extrabold tracking-tight text-foreground sm:text-[22px]">
+              charli<span className="text-primary">coder</span>
             </span>
           </Link>
 
-          <div className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <div className="hidden items-center gap-6 xl:flex 2xl:gap-8">
             {navigationItems.map((item) => {
               const active = isActive(item.href)
               return (
@@ -44,7 +44,7 @@ export default function Navigation() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative py-5 text-[13px] font-semibold uppercase tracking-[0.5px] transition-colors duration-300 xl:text-[15px]",
+                    "relative whitespace-nowrap py-5 text-sm font-semibold uppercase tracking-[0.5px] transition-colors duration-300 2xl:text-[15px]",
                     active ? "text-primary" : "text-foreground hover:text-primary"
                   )}
                 >
@@ -71,7 +71,7 @@ export default function Navigation() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
               aria-expanded={isOpen}
-              className="flex size-[46px] items-center justify-center rounded-full bg-foreground text-background transition-colors hover:bg-primary hover:text-primary-foreground lg:hidden"
+              className="flex size-[46px] items-center justify-center rounded-full bg-foreground text-background transition-colors hover:bg-primary hover:text-primary-foreground xl:hidden"
             >
               {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -79,7 +79,7 @@ export default function Navigation() {
         </div>
 
         {isOpen ? (
-          <div className="pb-5 lg:hidden">
+          <div className="pb-5 xl:hidden">
             <div className="overflow-hidden rounded-2xl border-t-[6px] border-primary bg-[#1c1d20] p-3 shadow-[0_4px_25px_rgba(0,0,0,0.06)]">
               {navigationItems.map((item) => {
                 const Icon = item.icon

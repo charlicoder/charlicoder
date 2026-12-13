@@ -131,13 +131,13 @@ export default function ToolsPage() {
               return (
                 <Card key={tool.id} id={tool.id} className="scroll-mt-24 border-border/60 bg-card/55 backdrop-blur-md">
                   <CardHeader>
-                    <div className="flex items-center gap-3">
-                      <Icon className="size-6 text-primary" />
-                      <div>
+                    <div className="flex flex-wrap items-start gap-3 sm:flex-nowrap sm:items-center">
+                      <Icon className="size-6 shrink-0 text-primary" />
+                      <div className="min-w-0 flex-1">
                         <CardTitle className="text-xl">{tool.title}</CardTitle>
                         <p className="text-muted-foreground text-sm">{tool.description}</p>
                       </div>
-                      <Badge variant="secondary" className="ml-auto">
+                      <Badge variant="secondary" className="sm:ml-auto">
                         {tool.category}
                       </Badge>
                     </div>

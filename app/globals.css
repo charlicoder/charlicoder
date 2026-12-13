@@ -377,11 +377,18 @@
 /* About page story: larger, justified editorial text with a drop cap */
 .about-story p {
   color: var(--muted-foreground);
-  font-size: 1.125rem;
-  line-height: 1.9;
-  text-align: justify;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  text-align: left;
   text-justify: inter-word;
   hyphens: auto;
+}
+@media (min-width: 640px) {
+  .about-story p {
+    font-size: 1.125rem;
+    line-height: 1.9;
+    text-align: justify;
+  }
 }
 @media (min-width: 768px) {
   .about-story p {
