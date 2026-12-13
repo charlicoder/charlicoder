@@ -47,9 +47,29 @@ export default function ResumePage() {
     };
 
     const summary =
-        "Software engineer with 14+ years of experience building web applications, mobile products, cloud systems, and AI-driven solutions. Developed UshSpa in React Native and published it for Apple and Android, built ushwellness.com for spa service vouchers, and delivered internal React and Next.js tools for finance, customer service, and appointment booking. Experienced with AWS infrastructure and continuing to deepen my agentic AI knowledge with Claude, Codex, Muse, and Antigravity.";
+        "Software engineer with 16+ years of experience building web applications, mobile products, cloud systems, and AI-driven solutions. Developed UshSpa in React Native and published it for Apple and Android, built ushwellness.com for spa service vouchers, and delivered internal React and Next.js tools for finance, customer service, and appointment booking. Experienced with AWS infrastructure and continuing to deepen my agentic AI knowledge with Claude, Codex, Muse, and Antigravity.";
 
     const experience = [
+        {
+            title: "Mobile & Full Stack Developer",
+            company: "Ushwellness",
+            location: "Project work",
+            period: "Recent Project Work",
+            achievements: [
+                "Developed UshSpa, a cross-platform spa services mobile app in React Native, and published it on the Apple App Store and Google Play.",
+                "Integrated the app with secure backend APIs for service discovery, bookings and customer accounts.",
+                "Built ushwellness.com for online spa voucher purchases and internal React/Next.js tools for finance, customer service and appointment booking.",
+            ],
+            technologies: [
+                "React Native",
+                "iOS",
+                "Android",
+                "React",
+                "Next.js",
+                "AWS",
+                "Kong API Gateway",
+            ],
+        },
         {
             title: "Senior Full Stack Developer",
             company: "Vraxa",
@@ -477,7 +497,7 @@ export default function ResumePage() {
                                     <img
                                         src="/mamun_pic.jpeg"
                                         alt="Charlie Coder"
-                                        className="w-full h-full rounded-full object-cover border-4 border-secondary"
+                                        className="w-full h-full rounded-full object-cover border-4 border-primary"
                                     />
                                 </div>
                                 <CardTitle className="text-xl">
@@ -489,7 +509,7 @@ export default function ResumePage() {
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 <div className="flex items-center gap-2 text-sm">
-                                    <Mail className="h-4 w-4 text-secondary" />
+                                    <Mail className="h-4 w-4 text-primary" />
                                     <a
                                         href={`mailto:${personalInfo.email}`}
                                         className="text-muted-foreground hover:text-foreground"
@@ -498,7 +518,7 @@ export default function ResumePage() {
                                     </a>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <Phone className="h-4 w-4 text-secondary" />
+                                    <Phone className="h-4 w-4 text-primary" />
                                     <a
                                         href={`tel:${personalInfo.phone}`}
                                         className="text-muted-foreground hover:text-foreground"
@@ -507,13 +527,13 @@ export default function ResumePage() {
                                     </a>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <MapPin className="h-4 w-4 text-secondary" />
+                                    <MapPin className="h-4 w-4 text-primary" />
                                     <span className="text-muted-foreground">
                                         {personalInfo.location}
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <Globe className="h-4 w-4 text-secondary" />
+                                    <Globe className="h-4 w-4 text-primary" />
                                     <a
                                         href={`https://${personalInfo.website}`}
                                         className="text-muted-foreground hover:text-foreground"
@@ -522,7 +542,7 @@ export default function ResumePage() {
                                     </a>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <Github className="h-4 w-4 text-secondary" />
+                                    <Github className="h-4 w-4 text-primary" />
                                     <a
                                         href={`https://${personalInfo.github}`}
                                         className="text-muted-foreground hover:text-foreground"
@@ -531,7 +551,7 @@ export default function ResumePage() {
                                     </a>
                                 </div>
                                 <div className="flex items-center gap-2 text-sm">
-                                    <Linkedin className="h-4 w-4 text-secondary" />
+                                    <Linkedin className="h-4 w-4 text-primary" />
                                     <a
                                         href={`https://${personalInfo.linkedin}`}
                                         className="text-muted-foreground hover:text-foreground"
@@ -546,7 +566,7 @@ export default function ResumePage() {
                         <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
-                                    <Code className="h-5 w-5 text-secondary" />
+                                    <Code className="h-5 w-5 text-primary" />
                                     Technical Skills
                                 </CardTitle>
                             </CardHeader>
@@ -585,7 +605,7 @@ export default function ResumePage() {
                         <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
-                                    <Award className="h-5 w-5 text-secondary" />
+                                    <Award className="h-5 w-5 text-primary" />
                                     Certifications
                                 </CardTitle>
                             </CardHeader>
@@ -593,7 +613,7 @@ export default function ResumePage() {
                                 {certifications.map((cert, index) => (
                                     <div
                                         key={index}
-                                        className="border-l-2 border-secondary pl-3"
+                                        className="border-l-2 border-primary pl-3"
                                     >
                                         <h4 className="text-sm font-medium text-foreground">
                                             {cert.name}
@@ -628,7 +648,7 @@ export default function ResumePage() {
                         <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
-                                    <Briefcase className="h-5 w-5 text-secondary" />
+                                    <Briefcase className="h-5 w-5 text-primary" />
                                     Professional Experience
                                 </CardTitle>
                             </CardHeader>
@@ -636,14 +656,14 @@ export default function ResumePage() {
                                 {experience.map((job, index) => (
                                     <div
                                         key={index}
-                                        className="border-l-2 border-secondary pl-6 relative"
+                                        className="border-l-2 border-primary pl-6 relative"
                                     >
-                                        <div className="absolute -left-2 top-0 w-4 h-4 bg-secondary rounded-full"></div>
+                                        <div className="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></div>
                                         <div className="mb-2">
                                             <h3 className="text-lg font-semibold text-foreground">
                                                 {job.title}
                                             </h3>
-                                            <p className="text-secondary font-medium">
+                                            <p className="text-primary font-medium">
                                                 {job.company}
                                             </p>
                                             <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -664,7 +684,7 @@ export default function ResumePage() {
                                                         key={idx}
                                                         className="text-sm text-muted-foreground flex items-start gap-2"
                                                     >
-                                                        <Star className="h-3 w-3 text-secondary mt-0.5 flex-shrink-0" />
+                                                        <Star className="h-3 w-3 text-primary mt-0.5 flex-shrink-0" />
                                                         {achievement}
                                                     </li>
                                                 )
@@ -716,7 +736,7 @@ export default function ResumePage() {
                                                 )
                                             )}
                                         </div>
-                                        <p className="text-secondary text-sm font-medium">
+                                        <p className="text-primary text-sm font-medium">
                                             Impact: {project.impact}
                                         </p>
                                     </div>
@@ -728,7 +748,7 @@ export default function ResumePage() {
                         <Card className="border-border/60 bg-card/55 backdrop-blur-md">
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2">
-                                    <GraduationCap className="h-5 w-5 text-secondary" />
+                                    <GraduationCap className="h-5 w-5 text-primary" />
                                     Education
                                 </CardTitle>
                             </CardHeader>
@@ -736,13 +756,13 @@ export default function ResumePage() {
                                 {education.map((edu, index) => (
                                     <div
                                         key={index}
-                                        className="border-l-2 border-secondary pl-6 relative"
+                                        className="border-l-2 border-primary pl-6 relative"
                                     >
-                                        <div className="absolute -left-2 top-0 w-4 h-4 bg-secondary rounded-full"></div>
+                                        <div className="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full"></div>
                                         <h3 className="text-lg font-semibold text-foreground">
                                             {edu.degree}
                                         </h3>
-                                        <p className="text-secondary font-medium">
+                                        <p className="text-primary font-medium">
                                             {edu.school}
                                         </p>
                                         <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">

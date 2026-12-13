@@ -182,7 +182,7 @@ export default function BlogPostPage({ params }) {
               <div>
                 <h3 className="text-xl font-bold text-foreground mb-2">About the Author</h3>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
-                  Charlie Coder is a Python developer with 14+ years of experience in building scalable web
+                  Charlie Coder is a Python developer with 16+ years of experience in building scalable web
                   applications, data pipelines, and AI-driven solutions. He specializes in helping businesses leverage
                   modern technology to solve complex problems.
                 </p>

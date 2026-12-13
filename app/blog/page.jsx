@@ -111,7 +111,7 @@ export default function BlogPage() {
     <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
       <PageHeader
         title="Technical Blog"
-        subtitle="Insights, tutorials, and best practices from 14+ years of Python development, data engineering, and AI implementation."
+        subtitle="Insights, tutorials, and best practices from 16+ years of Python development, data engineering, and AI implementation."
       />
 
       <div className="mx-auto max-w-7xl pb-8">

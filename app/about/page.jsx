@@ -339,7 +339,7 @@ export default function AboutPage() {
                 <PageHeader
                     className="about-page-header"
                     title="About Me"
-                    subtitle="Software engineer with 14+ years building web and mobile products, cloud platforms, and practical AI solutions. Based in Doha and available for company and project work."
+                    subtitle="Python & JavaScript developer with 16+ years of experience building web and mobile products, AI agents, data pipelines and cloud platforms. Based in Doha and available for company and project work."
                 />
 
                 <div className="mb-10 -mt-4 text-center">
@@ -392,15 +392,24 @@ export default function AboutPage() {
                     <Card className="mx-auto max-w-4xl border-border/60 bg-card/55 backdrop-blur-md transition-all hover:shadow-[0_24px_70px_-44px_color-mix(in_oklch,var(--primary)_35%,transparent)]">
                         <CardHeader>
                             <CardTitle className="text-2xl text-center">
-                                My Journey
+                                About Me &amp; My Journey
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="prose prose-lg max-w-none">
                             <p className="text-muted-foreground leading-relaxed mb-4">
-                                I began in network engineering and moved into software development, where I have spent 14+ years building full-stack platforms, cloud services, and data systems for real business needs.
+                                I&apos;m a Python and JavaScript developer with over 16 years of experience designing, building and maintaining scalable software, from full-stack web and mobile applications to data pipelines, agentic chatbots, automation systems and AI-driven solutions. My career began in network engineering, which gives me an end-to-end view: I build intelligent products and understand the servers, networks and security that keep them running reliably across diverse industries.
+                            </p>
+                            <p className="text-muted-foreground leading-relaxed mb-4">
+                                On the backend I work primarily with Python (Django, Django REST Framework, FastAPI, Celery) and Node.js, designing microservices, RESTful APIs and event-driven architectures. On the frontend I use React, Next.js and React Native to deliver responsive, user-focused web and mobile experiences.
+                            </p>
+                            <p className="text-muted-foreground leading-relaxed mb-4">
+                                In AI engineering, I build LLM-powered agents, RAG-based chatbots, semantic search and workflow automation with LangChain, LangGraph, AutoGen, Hugging Face and vector databases. I apply test-driven development together with structured agent testing, evaluation and monitoring, so AI systems stay accurate, consistent and production-ready. My data engineering work covers ETL automation and analytics with PostgreSQL, MongoDB, Snowflake and Pandas.
+                            </p>
+                            <p className="text-muted-foreground leading-relaxed mb-4">
+                                As a network engineer and administrator, I have managed web, VoIP and database servers, network infrastructure, system security and monitoring, and provided technical support for on-site and remote users. Today I ship with Docker, Kubernetes, AWS and CI/CD pipelines, and I use AI development tools such as Claude, Cursor and Antigravity to deliver faster without compromising quality.
                             </p>
                             <p className="text-muted-foreground leading-relaxed">
-                                Recently, I developed UshSpa in React Native for Apple and Android, built ushwellness.com for spa vouchers, and delivered internal finance, customer service, and appointment tools. I’m now extending that experience into agentic AI and business automation, while continuing to explore Claude, Codex, Muse, and Antigravity.
+                                Most recently, I developed UshSpa in React Native for Apple and Android, built ushwellness.com for spa vouchers, and delivered internal finance, customer service and appointment tools. I&apos;m now focused on agentic AI and business automation that helps teams work smarter while keeping people in control of key decisions.
                             </p>
                         </CardContent>
                     </Card>
@@ -420,7 +429,7 @@ export default function AboutPage() {
                                 <CardContent className="p-8">
                                     <div className="flex flex-col md:flex-row md:items-start gap-6">
                                         <div className="md:w-1/4">
-                                            <div className="flex items-center gap-2 text-secondary font-semibold mb-2">
+                                            <div className="flex items-center gap-2 text-primary font-semibold mb-2">
                                                 <Calendar className="h-4 w-4" />
                                                 {item.year}
                                             </div>
@@ -501,7 +510,7 @@ export default function AboutPage() {
                                         <Button
                                             variant="outline"
                                             size="sm"
-                                            className="w-full group-hover:bg-secondary group-hover:text-secondary-foreground transition-colors bg-transparent"
+                                            className="w-full group-hover:bg-primary group-hover:text-secondary-foreground transition-colors bg-transparent"
                                             asChild
                                         >
                                             <a
@@ -535,7 +544,7 @@ export default function AboutPage() {
                                     className="border-border/60 bg-card/55 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                                 >
                                     <CardContent className="p-6">
-                                        <Icon className="h-12 w-12 text-secondary mx-auto mb-4" />
+                                        <Icon className="h-12 w-12 text-primary mx-auto mb-4" />
                                         <h3 className="text-lg font-semibold text-foreground mb-3">
                                             {achievement.title}
                                         </h3>
@@ -561,7 +570,7 @@ export default function AboutPage() {
                                 className="border-border/60 bg-card/55 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_60px_-40px_color-mix(in_oklch,var(--primary)_28%,transparent)]"
                             >
                                 <CardHeader>
-                                    <CardTitle className="text-lg text-secondary">
+                                    <CardTitle className="text-lg text-primary">
                                         {area.category}
                                     </CardTitle>
                                 </CardHeader>
