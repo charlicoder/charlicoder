@@ -49,7 +49,7 @@ export default function ServicesPage() {
       icon: Smartphone,
       title: "Mobile App Development",
       description:
-        "Cross-platform iOS and Android apps with polished, intuitive interfaces, backed by secure APIs and built for smooth performance and easy store releases.",
+        "Cross-platform iOS and Android apps built with React Native, with polished, intuitive interfaces, secure API backends and smooth performance through to App Store and Google Play release.",
       features: [
         "iOS & Android from one codebase",
         "Intuitive, responsive UI",
@@ -58,7 +58,7 @@ export default function ServicesPage() {
         "App Store & Google Play releases",
         "Maintenance & feature updates",
       ],
-      technologies: ["React Native", "Expo", "Flutter", "TypeScript", "FastAPI", "Firebase"],
+      technologies: ["React Native", "Expo", "TypeScript", "Node.js", "FastAPI", "Meta Cloud API"],
     },
     {
       icon: Database,

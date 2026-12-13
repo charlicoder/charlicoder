@@ -50,6 +50,7 @@ export default function HomePage() {
     "Nodejs",
     "Solidity",
     "React",
+    "React Native",
     "Next.js",
     "PostgreSQL",
     "MongoDB",
@@ -65,6 +66,7 @@ export default function HomePage() {
     "LangGraph",
     "CrewAI",
     "AutoGen",
+    "Meta Cloud API",
   ]
 
   const qualityServices = [
@@ -91,7 +93,7 @@ export default function HomePage() {
       icon: Smartphone,
       title: "Mobile App Development",
       description:
-        "Cross-platform iOS and Android apps with intuitive interfaces, secure backend integration and smooth performance, from first build to store release.",
+        "Cross-platform iOS and Android apps built with React Native, featuring intuitive interfaces, secure backend integration and smooth performance from first build to store release.",
     },
     {
       icon: Database,
@@ -125,7 +127,7 @@ export default function HomePage() {
             </div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/50 px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-md">
               <Sparkles className="size-3.5 text-primary" />
-              Python · AI · Full-stack
+              Python · AI Engineering · Full-Stack
             </div>
             <h1 className="font-heading text-balance bg-gradient-to-br from-foreground via-foreground to-primary bg-clip-text text-4xl font-bold tracking-tight text-transparent md:text-6xl">
               Hi, I&apos;m{" "}
@@ -133,8 +135,10 @@ export default function HomePage() {
                 Khondoker Md Mamunur Rashid
               </span>
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-pretty text-xl text-muted-foreground md:text-2xl">
-              I have 14+ years of experience building web and mobile products, internal business applications, AI agents, and automations that make company work simpler.
+            <p className="mx-auto mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
+              Python &amp; JavaScript developer with <span className="font-semibold text-foreground">16+ years of experience</span> building
+              scalable full-stack web applications, data pipelines, agentic chatbots and AI-driven automation, backed by hands-on
+              expertise in the cloud, server and network infrastructure that keeps them secure and reliable in production.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
