@@ -45,7 +45,7 @@ export default function AboutPage() {
             technologies: ["React Native", "React", "Next.js", "AWS", "Kong API Gateway"],
         },
         {
-            year: "July 2025 - Continue",
+            year: "July 2025 - Present",
             title: "Senior Full Stack Developer",
             company: "Vraxa (Full time)",
             description:

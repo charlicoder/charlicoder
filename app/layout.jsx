@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({
 })
 
 export const metadata = {
-  title: "Charlie Coder - Python Developer & AI Solutions Expert",
+  title: "Charlie Coder - Senior Full-Stack & Agentic AI Engineer",
   description:
     "Professional Python developer with 16+ years of experience in full-stack web applications, data pipelines, chatbots, and AI-driven solutions.",
   icons: { icon: "/brand-mark.svg", shortcut: "/brand-mark.svg" },
@@ -35,7 +35,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={cn(sans.variable, heading.variable, mono.variable)} suppressHydrationWarning>
+    <html lang="en" className={cn(sans.variable, heading.variable, mono.variable)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col font-sans antialiased" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteBackground />

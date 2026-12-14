@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/page-header";
 import {
     Download,
@@ -36,8 +35,8 @@ import Link from "next/link";
 
 export default function ResumePage() {
     const personalInfo = {
-        name: "K Md Mamunur Rashid",
-        title: "Senior Python Developer & Agentic AI Developer",
+        name: "Khondoker Md Mamunur Rashid",
+        title: "Senior Full-Stack & Agentic AI Engineer",
         email: "contact@charlicoder.com",
         phone: "+97451235119",
         location: "Doha, Qatar",
@@ -47,7 +46,7 @@ export default function ResumePage() {
     };
 
     const summary =
-        "Software engineer with 16+ years of experience building web applications, mobile products, cloud systems, and AI-driven solutions. Developed UshSpa in React Native and published it for Apple and Android, built ushwellness.com for spa service vouchers, and delivered internal React and Next.js tools for finance, customer service, and appointment booking. Experienced with AWS infrastructure and continuing to deepen my agentic AI knowledge with Claude, Codex, Muse, and Antigravity.";
+        "Software engineer with 16+ years of experience building web applications, mobile products, cloud systems, and AI-driven solutions. Developed UshSpa in React Native and published it for Apple and Android, built ushwellness.com for spa service vouchers, and delivered internal React and Next.js tools for finance, customer service, and appointment booking. Experienced with AWS infrastructure and building AI agents and RAG systems with LangGraph, LangChain and vector databases.";
 
     const experience = [
         {
@@ -74,15 +73,17 @@ export default function ResumePage() {
             title: "Senior Full Stack Developer",
             company: "Vraxa",
             location: "Full time",
-            period: "July 2025 - Continue",
+            period: "July 2025 - Present",
             achievements: [
-                "Developing a rental application similar to Airbnb, tailored for the Gulf region.",
-                "Incorporating innovative features to enhance user experience and compliance.",
-                "Utilizing a modern tech stack for scalable and efficient deployment.",
+                "Building an Airbnb-style rental marketplace for the Gulf region with Next.js, FastAPI, Django REST Framework and PostgreSQL.",
+                "Designed event-driven microservices on AWS SQS, SNS, API Gateway and RDS.",
+                "Containerized services with Docker for consistent, repeatable deployments.",
             ],
             technologies: [
                 "Next.js",
                 "FastAPI",
+                "Django REST Framework",
+                "PostgreSQL",
                 "AWS SQS",
                 "AWS SNS",
                 "API Gateway",
@@ -345,11 +346,11 @@ export default function ResumePage() {
     const education = [
         {
             degree: "Master of Science in Computer Science & Engineering",
-            school: "Noth South University",
+            school: "North South University",
             location: "Dhaka, Bangladesh",
             period: "2008 - 2010",
             details:
-                "Thesis not completed. 30 credit out of 36 credits is done",
+                "Coursework completed (30 of 36 credits)",
         },
         {
             degree: "Bachelor of Science in Physics",
@@ -370,7 +371,7 @@ export default function ResumePage() {
             school: "Shahjalal University of Science and Technology",
             location: "Sylhet, Bangladesh",
             period: "2004 - 2005",
-            details: "One Year Diploma Training on CCNA Certification sponsorded by CISCO",
+            details: "One Year Diploma Training on CCNA Certification sponsored by Cisco",
         },
     ];
 
@@ -573,18 +574,11 @@ export default function ResumePage() {
                             <CardContent className="space-y-4">
                                 {skills.map((skillGroup, index) => (
                                     <div key={index}>
-                                        <div className="flex items-center justify-between mb-2">
+                                        <div className="mb-2">
                                             <h4 className="text-sm font-medium text-foreground">
                                                 {skillGroup.category}
                                             </h4>
-                                            <span className="text-xs text-muted-foreground">
-                                                {skillGroup.level}%
-                                            </span>
                                         </div>
-                                        <Progress
-                                            value={skillGroup.level}
-                                            className="h-2 mb-2"
-                                        />
                                         <div className="flex flex-wrap gap-1">
                                             {skillGroup.items.map((skill) => (
                                                 <Badge
