@@ -1,4 +1,5 @@
 import "./globals.css"
+import { GoogleTagManager } from "@next/third-parties/google"
 import Navigation from "@/components/navigation"
 import { SiteBackground } from "@/components/site-background"
 import { SiteFooter } from "@/components/site-footer"
@@ -36,6 +37,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={cn(sans.variable, heading.variable, mono.variable)} data-scroll-behavior="smooth" suppressHydrationWarning>
+      {process.env.NODE_ENV === "production" && <GoogleTagManager gtmId="GTM-MR3FLPW4" />}
       <body className="flex min-h-dvh flex-col font-sans antialiased" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteBackground />
